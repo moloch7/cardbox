@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>卡片筆記盒</title>
+<meta name="claude:search" content="卡片筆記盒是一個隨手記的手機筆記 App：打字或用語音記下一句話、加照片，存成一張粉彩小卡。可以自訂分類、#標籤、搜尋、釘選、待辦打勾、設定提醒、卡片互相連結，還能隨機抽一張舊卡片、一鍵把文字送去做 IG 限動字卡，並用 Google 登入跨裝置同步。圓體字、淺色粉嫩的整齊兩欄卡片，搭配一個會眨眼的小盒子吉祥物。">
+<meta name="theme-color" content="#fdfbfa">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="筆記盒">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffe8ec'/%3E%3Crect x='19' y='12' width='26' height='20' rx='5' fill='%23fff6d6'/%3E%3Cpath d='M12 26h40l-3 26a4 4 0 0 1-4 3.5H19a4 4 0 0 1-4-3.5z' fill='%23f4909f'/%3E%3Ccircle cx='26' cy='38' r='2.4' fill='%234f4256'/%3E%3Ccircle cx='38' cy='38' r='2.4' fill='%234f4256'/%3E%3Cpath d='M28.5 43q3.5 3 7 0' stroke='%234f4256' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 可愛、安靜、整齊，像文具店裡的一盒小卡
+   IDEA: 一個有表情的小卡片盒，卡片整齊排成兩欄
+   PICTURE: 盒子吉祥物＋上方的寫字卡；卡片同列等高、同圓角
+   COLOUR and TYPE: 近白底、白色寫字卡、六種粉彩卡片、玫瑰粉主色；粉圓體 Huninn
+   LAYOUT: 單欄、留白多；卡片牆固定兩欄 */
+:root{color-scheme:light;--bg:#fdfbfa;--surface:#ffffff;--ink:#4f4256;--soft:#ab9ea7;--line:#f1e8e6;--rose:#f4909f;--rose-d:#e06d82;--shadow:0 8px 22px -14px rgba(170,110,120,.38),0 1px 2px rgba(170,110,120,.06);
+--c0:#ffffff;--c1:#fff6d6;--c2:#ffe8ec;--c3:#e4f2ff;--c4:#e6f6ec;--c5:#f0eaff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Huninn","Arial Rounded MT Bold",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button,a{cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) calc(56px + env(safe-area-inset-bottom))}
+svg{flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 0 16px}
+.mascot{width:52px;height:52px}
+.mascot .eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.top h1{font-size:24px;line-height:1.1;margin:0;font-weight:400;flex:1}
+.top h1 small{display:block;font-size:13px;color:var(--soft);margin-top:6px}
+.round{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink);position:relative}
+.round svg{width:22px;height:22px}
+.round .badge{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#62bf8a;border:2px solid var(--surface)}
+</style>
+<header class="top">
+  <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="18" y="8" width="26" height="22" rx="5" fill="var(--c1)" transform="rotate(-8 31 19)"/>
+    <rect x="24" y="10" width="24" height="20" rx="5" fill="var(--c3)" transform="rotate(7 36 20)"/>
+    <path d="M10 26h44l-3.2 27a5 5 0 0 1-5 4.4H18.2a5 5 0 0 1-5-4.4z" fill="var(--rose)"/>
+    <ellipse class="eye" cx="25" cy="39" rx="2.6" ry="3" fill="#4f4256"/>
+    <ellipse class="eye" cx="39" cy="39" rx="2.6" ry="3" fill="#4f4256"/>
+    <circle cx="19.5" cy="45" r="3" fill="#ffc2cd"/><circle cx="44.5" cy="45" r="3" fill="#ffc2cd"/>
+    <path d="M28.5 44.5q3.5 3.2 7 0" stroke="#4f4256" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  </svg>
+  <h1>卡片筆記盒<small id="count">　</small></h1>
+  <button class="round" id="randBtn" aria-label="隨機抽一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></button>
+  <button class="round" id="menuBtn" aria-label="備份與設定"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg><span class="badge" id="syncBadge" hidden></span></button>
+</header>
+
+<style>
+.capture{background:var(--surface);border-radius:22px;padding:6px 6px 6px 18px;box-shadow:var(--shadow);border:2px solid transparent;transition:border-color .2s}
+.capture:focus-within,.capture.open{border-color:var(--cap,var(--line));padding-bottom:12px}
+.cap-main{display:flex;align-items:flex-start;gap:6px}
+.capture textarea{flex:1;height:44px;min-height:44px;border:0;background:transparent;resize:none;font-size:17px;line-height:1.6;padding:9px 0;outline:none}
+.capture textarea::placeholder{color:var(--soft)}
+.mic{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--soft);display:grid;place-items:center}
+.mic svg{width:22px;height:22px}
+.mic.on{background:var(--c2);color:var(--rose-d);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(244,144,159,.18)}}
+.plus{width:44px;height:44px;border-radius:50%;border:0;background:var(--rose);color:#fff;display:grid;place-items:center;transition:transform .15s,opacity .2s}
+.plus svg{width:20px;height:20px}
+.plus:disabled{opacity:.35}
+.plus:not(:disabled):active{transform:scale(.92)}
+.cap-row{display:none;align-items:center;gap:8px;padding:8px 6px 0 0}
+.capture:focus-within .cap-row,.capture.open .cap-row{display:flex}
+.cap-row>span{flex:none;font-size:13px;color:var(--soft);width:30px}
+.picks{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.picks::-webkit-scrollbar{display:none}
+.pick{flex:none;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pick svg{width:16px;height:16px}
+i.d{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.pick[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.dots{display:flex;gap:8px}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);padding:0;position:relative}
+.dot[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--rose)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;flex:1;scrollbar-width:none}
+.thumb{position:relative;flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:2px;right:2px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(79,66,86,.7);color:#fff;font-size:15px;line-height:1;padding:0}
+.thumb.view{cursor:zoom-in}
+</style>
+<section class="capture" id="capture">
+  <div class="cap-main">
+    <textarea id="capText" rows="1" placeholder="想到什麼，隨手記下來…" aria-label="寫一張新卡片"></textarea>
+    <button class="mic" id="micBtn" aria-label="語音輸入"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="plus" id="saveBtn" disabled aria-label="存成卡片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <div class="cap-row" id="capThumbRow" style="display:none"><span>照片</span><div class="thumbs" id="capThumbs"></div></div>
+  <div class="cap-row"><span>分類</span><div class="picks" id="capCats" role="group" aria-label="卡片分類"></div></div>
+  <div class="cap-row"><span>顏色</span><div class="dots" id="capDots" role="group" aria-label="卡片顏色"></div></div>
+  <div class="cap-row"><span>加上</span><div class="picks"><button class="pick" id="capPhotoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>照片</button><button class="pick" id="capTaskBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>待辦</button></div></div>
+</section>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0 10px}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:999px;padding:0 6px 0 16px;height:44px;border:1px solid var(--line)}
+.search svg{width:18px;height:18px;color:var(--soft)}
+.search input{flex:1;border:0;background:transparent;font-size:16px;outline:none;height:100%}
+.search input::-webkit-search-cancel-button{display:none}
+.search button{border:0;background:none;color:var(--soft);font-size:20px;width:36px;height:36px;display:none}
+.chips{display:flex;gap:4px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 13px;border-radius:999px;border:0;background:transparent;color:var(--soft);font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--rose);color:#fff}
+.chip.tg{font-size:13px}
+.chip b{font-weight:400;opacity:.7;font-size:12px}
+.chip.sep{width:1px;height:18px;padding:0;margin:8px 4px;background:var(--line)}
+</style>
+<div class="tools">
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="找找看" aria-label="搜尋卡片"><button id="qClear" aria-label="清除搜尋">×</button></label>
+  <div class="chips" id="chips"></div>
+</div>
+
+<style>
+.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+@media(max-width:330px){.wall{grid-template-columns:minmax(0,1fr)}}
+.card{position:relative;display:flex;flex-direction:column;min-height:148px;border-radius:20px;padding:14px 14px 12px;background:var(--c0);box-shadow:var(--shadow);animation:pop .3s ease-out both;cursor:pointer;overflow:hidden}
+.card .ph{margin:-14px -14px 10px;height:92px;background:var(--line)}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .row1{display:flex;gap:8px;flex:1}
+.card .t{flex:1;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;align-self:flex-start}
+.card.hasph .t{-webkit-line-clamp:2}
+.chk{flex:none;width:26px;height:26px;margin:-1px 0 0 -2px;border-radius:50%;border:2px solid var(--soft);background:rgba(255,255,255,.7);padding:0;display:grid;place-items:center;color:#fff;position:relative}
+.chk::before{content:"";position:absolute;inset:-9px}
+.chk svg{width:14px;height:14px;opacity:0}
+.chk[aria-pressed=true]{background:#62bf8a;border-color:#62bf8a}
+.chk[aria-pressed=true] svg{opacity:1}
+.card.done .t{text-decoration:line-through;color:var(--soft)}
+.card.done{opacity:.75}
+.card .m{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--soft);overflow:hidden}
+.card .m time{margin-left:auto;flex:none}
+.card .m .tg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;flex:none;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,255,255,.8);color:var(--ink);border-radius:999px;padding:1px 8px;font-size:12px}
+.ic{display:inline-flex;align-items:center;gap:2px;flex:none}
+.ic svg{width:13px;height:13px}
+.ic.due{color:var(--rose-d)}
+.card .tape{position:absolute;top:-5px;right:14px;width:14px;height:22px;z-index:1}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.empty{text-align:center;color:var(--soft);padding:36px 10px;font-size:15px}
+.empty svg{width:84px;height:84px;display:block;margin:0 auto 10px}
+.donebar{display:flex;align-items:center;gap:8px;width:100%;height:44px;margin:18px 0 10px;border:0;background:transparent;color:var(--soft);font-size:14px;padding:0}
+.donebar::after{content:"";flex:1;height:1px;background:var(--line)}
+.donebar svg{width:16px;height:16px;transition:transform .2s}
+.donebar[aria-expanded=true] svg{transform:rotate(90deg)}
+</style>
+<main class="wall" id="wall" aria-live="polite"></main>
+<div class="empty" id="empty" hidden></div>
+<button class="donebar" id="doneBar" aria-expanded="false" hidden></button>
+<div class="wall" id="doneWall" hidden></div>
+
+</div>
+
+<style>
+.veil{position:fixed;inset:0;background:rgba(60,35,55,.35);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:640px;margin:0 auto;background:var(--bg);border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;max-height:90vh;overflow:auto;overscroll-behavior:contain}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet h2{font-size:19px;font-weight:400;margin:0 0 4px}
+.sheet h3{font-size:14px;font-weight:400;color:var(--soft);margin:18px 0 8px}
+.sheet p{margin:4px 0 12px;color:var(--soft);font-size:14px}
+.big-card{border-radius:22px;padding:18px;background:var(--c0);box-shadow:var(--shadow)}
+.big-card textarea{width:100%;min-height:150px;border:0;background:transparent;resize:none;font-size:17px;line-height:1.65;outline:none}
+.big-card .m{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--soft)}
+.big-card .thumbs{margin:6px 0 10px}
+.big-card.view{min-height:170px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;line-height:1.75;animation:flip .45s ease-out}
+.big-card.view img{width:100%;max-height:260px;object-fit:cover;border-radius:14px;display:block;margin-bottom:12px}
+@keyframes flip{from{opacity:0;transform:perspective(600px) rotateY(80deg)}to{opacity:1;transform:none}}
+.row{display:flex;gap:10px;align-items:center;margin-top:14px}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.act{height:64px;border:0;border-radius:16px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.act svg{width:20px;height:20px}
+.act.on{background:var(--c2);color:var(--rose-d)}
+.act.warn{color:var(--rose-d)}
+.primary{display:block;width:100%;height:50px;margin-top:14px;border:0;border-radius:999px;background:var(--rose);color:#fff;font-size:16px}
+.ghost{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;border:0;border-radius:999px;background:var(--surface);font-size:16px;text-decoration:none;color:var(--ink)}
+.list{display:grid;gap:10px}
+.list .ghost{margin:0;justify-content:flex-start;padding:0 20px;border-radius:16px;gap:10px}
+.list .ghost small{margin-left:auto;color:var(--soft);font-size:13px}
+.list .ghost.warn{color:var(--rose-d)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.relc{max-width:100%;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:14px;font-size:14px;color:var(--ink);overflow:hidden}
+.relc svg{width:15px;height:15px}
+.relc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.relc.add{background:transparent;border:1.5px dashed var(--line);color:var(--soft)}
+.picklist{display:grid;gap:8px;margin-top:10px;max-height:50vh;overflow:auto}
+.pl{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border:0;border-radius:14px;text-align:left;font-size:15px}
+.pl>span:last-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .chk{pointer-events:none}
+.field{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:0 14px;font-size:16px}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.quick button{height:48px;border:0;border-radius:14px;background:var(--surface);font-size:15px}
+.catrow{display:flex;gap:8px;align-items:center;background:var(--surface);border-radius:16px;padding:6px 6px 6px 14px}
+.catrow i{width:12px;height:12px;border-radius:50%;flex:none}
+.catrow input{flex:1;height:44px;border:0;background:transparent;font-size:16px;outline:none}
+.catrow button{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--rose-d);display:grid;place-items:center}
+.catrow button svg{width:20px;height:20px}
+.catrow.add button{background:var(--rose);color:#fff;width:auto;padding:0 16px;font-size:15px}
+.backup{width:100%;min-height:120px;border:0;border-radius:16px;background:var(--surface);padding:12px;font-size:13px}
+.lb{position:fixed;inset:0;z-index:40;background:rgba(30,20,30,.92);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:100%;border-radius:12px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 18px;display:flex;gap:10px;align-items:center;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:50;max-width:calc(100vw - 32px);min-height:44px}
+.toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{flex:none;border:0;background:var(--rose);color:#fff;border-radius:999px;height:32px;padding:0 14px}
+.toast button[hidden]{display:none}
+.toast:has(button[hidden]){padding-right:18px}
+</style>
+<div class="veil" id="veil"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="卡片"><div class="grab"></div><div id="sheetBody"></div></section>
+<div class="lb" id="lb"><img id="lbImg" alt="照片"></div>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastBtn" hidden></button></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<input type="file" id="photoIn" accept="image/*" multiple hidden>
+
+<script>
+/* 部署到正式網址時，會在 firebase-config.js 填入 Google 同步設定 */
+window.FIREBASE_CONFIG = window.FIREBASE_CONFIG || null;
+</script>
+<script src="firebase-config.js" onerror="void 0"></script>
+<script>
+{
+const KEY='cardbox-v1', DRAFT='cardbox-draft', CKEY='cardbox-cats', CTS='cardbox-cats-ts', GKEY='cardbox-graves', SKEY='cardbox-synced';
+const STORY_URL='https://moloch7.github.io/story-zika/';
+const PALETTE=['#f4909f','#f2b84b','#6aa9e9','#62bf8a','#a58be8','#f39a6b','#5cc3c0','#c98bb9'];
+const COLORS=['c0','c1','c2','c3','c4','c5'], COLOR_NAMES=['白','黃','粉','藍','綠','紫'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TAG_RE=/#([^\s#，。、！？；：,.!?;:()（）「」]+)/g;
+const tagsOf=t=>[...new Set([...t.matchAll(TAG_RE)].map(m=>m[1]))];
+const bodyOf=t=>t.replace(TAG_RE,'').replace(/[ \t]+$/gm,'').trim();
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S=(p,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICON={
+  pin:S('<path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/>'),
+  task:S('<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',2.2),
+  bell:S('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'),
+  photo:S('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),
+  link:S('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+  story:S('<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9.5 9h5M9.5 12.5h5M10.5 16h3"/>'),
+  copy:S('<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
+  del:S('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>'),
+  check:S('<path d="m5 12.5 4.5 4.5L19 7.5"/>',3.2),
+  chev:S('<path d="m9 6 6 6-6 6"/>',2.4),
+  tape:'<svg class="tape" viewBox="0 0 14 22"><rect width="14" height="22" rx="3" fill="#f4909f" opacity=".85"/></svg>'
+};
+const EMPTY_BOX='<svg viewBox="0 0 64 64"><path d="M10 26h44l-3.2 27a5 5 0 0 1-5 4.4H18.2a5 5 0 0 1-5-4.4z" fill="var(--c2)"/><circle cx="25" cy="39" r="2.4" fill="#4f4256"/><circle cx="39" cy="39" r="2.4" fill="#4f4256"/><path d="M29 45q3-2 6 0" stroke="#4f4256" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+
+let cats=[], catsTs=0, cards=[], graves={}, photos=new Map();
+let capCat='', capColor='c1', capTask=false, capPhotos=[];
+let filter='all', query='', showDone=false, toastTimer, toastFn=null, swReg=null;
+
+/* ---------- 照片資料庫（IndexedDB） ---------- */
+const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('cardbox',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+  const tx=(mode,fn)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('photos',mode);const st=t.objectStore('photos');const out=fn(st);t.oncomplete=()=>res(out&&out.result);t.onerror=()=>rej(t.error)}));
+  return{put:(k,v)=>tx('readwrite',s=>{s.put(v,k)}).catch(()=>{}),del:k=>tx('readwrite',s=>{s.delete(k)}).catch(()=>{}),
+    all:()=>open().then(db=>new Promise(res=>{const m=new Map();const c=db.transaction('photos').objectStore('photos').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){m.set(cur.key,cur.value);cur.continue()}else res(m)};c.onerror=()=>res(m)})).catch(()=>new Map())};
+})();
+function addPhoto(data){const id='p'+uid();photos.set(id,data);idb.put(id,data);return id}
+function compress(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{const max=1280,k=Math.min(1,max/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);res(cv.toDataURL('image/jpeg',.78))};img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
+
+/* ---------- 讀取與儲存 ---------- */
+function load(){
+  cats=ls.get(CKEY,null); catsTs=ls.get(CTS,0);
+  if(!Array.isArray(cats))cats=[{id:'idea',name:'靈感',color:PALETTE[0]},{id:'todo',name:'待辦',color:PALETTE[1]},{id:'learn',name:'學習',color:PALETTE[2]},{id:'life',name:'生活',color:PALETTE[3]},{id:'craft',name:'手作',color:PALETTE[4]}];
+  graves=ls.get(GKEY,{});
+  const saved=ls.get(KEY,null);
+  if(Array.isArray(saved)){cards=saved.map(norm);return}
+  const now=Date.now(), t=new Date(); t.setDate(t.getDate()+1); t.setHours(10,0,0,0);
+  cards=[
+    {text:'限動點子：拍毛線球特寫，配一句「今天也慢慢來」 #限動靈感',color:'c2',cat:'idea',pin:true,created:now-36e5*3},
+    {text:'買米白色棉線 3 球，順便看有沒有特價 #手作',color:'c1',cat:'todo',task:true,remind:t.getTime(),created:now-864e5},
+    {text:'いってきます＝我出門了\nただいま＝我回來了 #日文',color:'c3',cat:'learn',created:now-864e5*2},
+    {text:'這是範例卡片。點一下卡片，可以加照片、設提醒、連到其他卡片',color:'c4',created:now-864e5*3}
+  ].map(c=>norm({...c,id:uid(),updated:c.created,sample:true}));
+  cards[0].links=[cards[1].id];
+}
+function norm(c){return{id:String(c.id),text:String(c.text||''),color:COLORS.includes(c.color)?c.color:'c0',cat:typeof c.cat==='string'?c.cat:'',pin:!!c.pin,task:!!c.task,done:!!c.done,remind:+c.remind||0,reminded:!!c.reminded,links:Array.isArray(c.links)?c.links.map(String):[],photos:Array.isArray(c.photos)?c.photos.map(String):[],created:+c.created||Date.now(),updated:+c.updated||+c.created||Date.now(),...(c.sample?{sample:true}:{})}}
+function save(){ls.set(KEY,cards);ls.set(GKEY,graves);Sync.schedule()}
+function saveCats(){catsTs=Date.now();ls.set(CKEY,cats);ls.set(CTS,catsTs);Sync.schedule()}
+const touch=c=>{c.updated=Date.now();delete c.sample};
+const catOf=id=>cats.find(c=>c.id===id);
+const byId=id=>cards.find(c=>c.id===id);
+const related=c=>[...new Set([...c.links,...cards.filter(x=>x.links.includes(c.id)).map(x=>x.id)])].map(byId).filter(Boolean);
+
+/* ---------- 時間格式 ---------- */
+function when(ts){
+  const d=Date.now()-ts, m=Math.floor(d/6e4);
+  if(m<1)return'剛剛'; if(m<60)return m+' 分鐘前';
+  const h=Math.floor(m/60); if(h<24)return h+' 小時前';
+  const a=new Date(ts), n=new Date(), y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);
+  if(a.toDateString()===y.toDateString())return'昨天';
+  return (a.getFullYear()!==n.getFullYear()?a.getFullYear()+'/':'')+(a.getMonth()+1)+'/'+a.getDate();
+}
+function remindText(ts){
+  const a=new Date(ts), n=new Date(), hm=a.getHours()+':'+String(a.getMinutes()).padStart(2,'0');
+  const day=Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+  return (day===0?'今天 ':day===1?'明天 ':day===-1?'昨天 ':(a.getMonth()+1)+'/'+a.getDate()+' ')+hm;
+}
+const localInput=ts=>{const d=new Date(ts),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
+
+/* ---------- 畫面 ---------- */
+const dotsHTML=sel=>COLORS.map((c,i)=>`<button class="dot" style="background:var(--${c})" data-c="${c}" aria-label="${COLOR_NAMES[i]}色" aria-pressed="${c===sel}"></button>`).join('');
+const picksHTML=sel=>`<button class="pick" data-k="" aria-pressed="${!sel}">未分類</button>`+cats.map(c=>`<button class="pick" data-k="${esc(c.id)}" aria-pressed="${c.id===sel}"><i class="d" style="background:${esc(c.color)}"></i>${esc(c.name)}</button>`).join('');
+const thumbsHTML=(ids,del)=>ids.map((id,i)=>photos.has(id)||!del?`<div class="thumb view" data-i="${i}" data-p="${esc(id)}">${photos.has(id)?`<img src="${photos.get(id)}" alt="">`:''}${del?`<button data-x="${i}" aria-label="移除照片">×</button>`:''}</div>`:'').join('');
+
+function renderChips(){
+  const counts={}, cc={}; let todo=0, rem=0;
+  cards.forEach(c=>{tagsOf(c.text).forEach(t=>counts[t]=(counts[t]||0)+1);if(c.cat)cc[c.cat]=(cc[c.cat]||0)+1;if(c.task&&!c.done)todo++;if(c.remind&&!c.done)rem++});
+  const tags=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+  if(filter.startsWith('#')&&!counts[filter.slice(1)])filter='all';
+  if(filter.startsWith('cat:')&&!catOf(filter.slice(4)))filter='all';
+  const chip=(k,l,n,dot,cls)=>`<button class="chip${cls||''}" data-f="${esc(k)}" aria-pressed="${k===filter}">${dot?`<i class="d" style="background:${esc(dot)}"></i>`:''}${esc(l)}${n?` <b>${n}</b>`:''}</button>`;
+  $('chips').innerHTML=chip('all','全部',cards.length)+(todo?chip('todo','待辦',todo):'')+(rem?chip('remind','提醒',rem):'')+chip('pin','釘選','')+'<span class="chip sep"></span>'+cats.map(c=>chip('cat:'+c.id,c.name,cc[c.id]||0,c.color)).join('')+tags.map(t=>chip('#'+t,'#'+t,counts[t],'',' tg')).join('');
+}
+function match(c){
+  const q=query.trim().toLowerCase();
+  if(filter==='pin'&&!c.pin)return false;
+  if(filter==='todo'&&!c.task)return false;
+  if(filter==='remind'&&!c.remind)return false;
+  if(filter.startsWith('cat:')&&c.cat!==filter.slice(4))return false;
+  if(filter.startsWith('#')&&!tagsOf(c.text).includes(filter.slice(1)))return false;
+  if(q&&!(c.text.toLowerCase().includes(q)||(catOf(c.cat)?.name||'').toLowerCase().includes(q)))return false;
+  return true;
+}
+function cardHTML(c){
+  const tags=tagsOf(c.text), body=bodyOf(c.text)||tags.map(t=>'#'+t).join(' ')||(c.photos.length?'照片':''), cat=catOf(c.cat), ph=c.photos.find(p=>photos.has(p)), rel=related(c).length, due=c.remind&&!c.done&&c.remind<=Date.now();
+  return `<article class="card${c.done?' done':''}${ph?' hasph':''}" style="background:var(--${c.color})" data-id="${esc(c.id)}" tabindex="0">${c.pin?ICON.tape:''}${ph?`<div class="ph"><img src="${photos.get(ph)}" alt="" loading="lazy"></div>`:''}
+  <div class="row1">${c.task?`<button class="chk" aria-pressed="${c.done}" aria-label="${c.done?'標記為未完成':'標記為完成'}">${ICON.check}</button>`:''}<div class="t">${esc(body)}</div></div>
+  <div class="m">${cat?`<span class="pill"><i class="d" style="background:${esc(cat.color)}"></i>${esc(cat.name)}</span>`:''}${c.remind&&!c.done?`<span class="ic${due?' due':''}" style="margin-left:auto">${ICON.bell}${due?'時間到':esc(remindText(c.remind).split(' ')[0])}</span>`:''}${rel&&!(c.remind&&!c.done)?`<span class="ic">${ICON.link}${rel}</span>`:''}${!cat&&tags.length?`<span class="tg">#${esc(tags[0])}</span>`:''}${c.remind&&!c.done?'':`<time>${when(c.created)}</time>`}</div></article>`;
+}
+function render(){
+  renderChips();
+  const d=new Date(), list=cards.filter(match).sort((a,b)=>(b.pin-a.pin)||(b.created-a.created));
+  const open=list.filter(c=>!c.done), done=list.filter(c=>c.done).sort((a,b)=>b.updated-a.updated);
+  $('count').textContent=`${d.getMonth()+1}月${d.getDate()}日 星期${'日一二三四五六'[d.getDay()]} · ${cards.length} 張小卡`;
+  $('wall').innerHTML=open.map(cardHTML).join('');
+  const e=$('empty');
+  if(!open.length){e.hidden=false;e.innerHTML=EMPTY_BOX+(cards.length?(done.length?'都完成了，好棒！':'找不到符合的小卡'):'盒子空空的，寫下第一張吧')}else e.hidden=true;
+  $('doneBar').hidden=!done.length;$('doneBar').setAttribute('aria-expanded',showDone);$('doneBar').innerHTML=ICON.chev+`已完成 ${done.length} 張`;
+  $('doneWall').hidden=!showDone||!done.length;$('doneWall').innerHTML=showDone?done.map(cardHTML).join(''):'';
+}
+$('doneBar').addEventListener('click',()=>{showDone=!showDone;render()});
+function wallClick(e){
+  const ck=e.target.closest('.chk');
+  if(ck){e.stopPropagation();const c=byId(ck.closest('.card').dataset.id);c.done=!c.done;touch(c);save();render();toast(c.done?'完成一件事 ✓':'改回未完成');return}
+  const card=e.target.closest('.card');if(card)openEdit(card.dataset.id);
+}
+['wall','doneWall'].forEach(w=>{$(w).addEventListener('click',wallClick);$(w).addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('card'))openEdit(e.target.dataset.id)})});
+
+/* ---------- 新增卡片 ---------- */
+const capText=$('capText');
+function syncCap(){
+  const has=!!capText.value.trim()||capPhotos.length>0;
+  $('saveBtn').disabled=!has;$('capture').classList.toggle('open',has);
+  $('capture').style.setProperty('--cap',`var(--${capColor==='c0'?'line':capColor})`);
+  $('capDots').innerHTML=dotsHTML(capColor);$('capCats').innerHTML=picksHTML(capCat);
+  $('capTaskBtn').setAttribute('aria-pressed',capTask);
+  $('capThumbRow').style.display=capPhotos.length?'flex':'none';
+  $('capThumbs').innerHTML=capPhotos.map((p,i)=>`<div class="thumb"><img src="${p}" alt=""><button data-x="${i}" aria-label="移除照片">×</button></div>`).join('');
+}
+function autoGrow(el){el.style.height='44px';if(el.value)el.style.height=Math.max(44,el.scrollHeight)+'px'}
+capText.addEventListener('input',()=>{syncCap();autoGrow(capText);ls.set(DRAFT,capText.value)});
+capText.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();addCard()}});
+$('capture').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('capDots').addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;capColor=b.dataset.c;syncCap();capText.focus()});
+$('capCats').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;capCat=b.dataset.k;if(capCat==='todo')capTask=true;syncCap();capText.focus()});
+$('capTaskBtn').addEventListener('click',()=>{capTask=!capTask;syncCap();capText.focus()});
+$('capThumbs').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;capPhotos.splice(+b.dataset.x,1);syncCap()});
+let photoTarget=null;
+$('capPhotoBtn').addEventListener('click',()=>{photoTarget=null;$('photoIn').click()});
+$('photoIn').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';if(!files.length)return;
+  toast('照片處理中…');
+  for(const f of files){try{const data=await compress(f);if(photoTarget){const c=byId(photoTarget);if(c){c.photos.push(addPhoto(data));touch(c)}}else capPhotos.push(data)}catch(err){toast('有一張照片讀不到')}}
+  if(photoTarget){save();openEdit(photoTarget)}else syncCap();
+  toast('照片加好了');
+});
+$('saveBtn').addEventListener('click',addCard);
+function addCard(){
+  const text=capText.value.trim(); if(!text&&!capPhotos.length)return;
+  stopMic();
+  const now=Date.now();
+  cards.unshift(norm({id:uid(),text,color:capColor,cat:capCat,task:capTask||capCat==='todo',photos:capPhotos.map(addPhoto),created:now,updated:now}));
+  capPhotos=[];capTask=false;capText.value='';autoGrow(capText);ls.set(DRAFT,'');
+  if((filter!=='all'&&filter!=='cat:'+capCat)||query){filter='all';query='';$('q').value='';$('qClear').style.display='none'}
+  save();syncCap();render();capText.blur();toast('放進盒子囉');
+}
+
+/* ---------- 語音輸入 ---------- */
+let rec=null, recBase='';
+function stopMic(){if(rec){try{rec.stop()}catch(e){}}}
+$('micBtn').addEventListener('click',()=>{
+  if(rec){stopMic();return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('這裡不支援語音，可以按鍵盤上的麥克風說話');capText.focus();return}
+  try{
+    rec=new SR();rec.lang='zh-TW';rec.interimResults=true;rec.continuous=true;
+    recBase=capText.value?capText.value.replace(/\s*$/,'')+' ':'';
+    rec.onresult=e=>{let s='';for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;capText.value=recBase+s;autoGrow(capText);syncCap();ls.set(DRAFT,capText.value)};
+    rec.onerror=e=>{toast(e.error==='not-allowed'||e.error==='service-not-allowed'?'麥克風沒有開放，可以按鍵盤上的麥克風說話':'沒聽清楚，再試一次')};
+    rec.onend=()=>{rec=null;$('micBtn').classList.remove('on')};
+    rec.start();$('micBtn').classList.add('on');toast('請說話，說完再按一次麥克風');
+  }catch(err){rec=null;toast('語音沒辦法啟動，可以按鍵盤上的麥克風說話')}
+});
+
+/* ---------- 搜尋與篩選 ---------- */
+$('q').addEventListener('input',e=>{query=e.target.value;$('qClear').style.display=query?'block':'none';render()});
+$('qClear').addEventListener('click',()=>{query='';$('q').value='';$('qClear').style.display='none';render()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip[data-f]');if(!b)return;filter=b.dataset.f;if(filter.startsWith('cat:')){capCat=filter.slice(4);if(capCat==='todo')capTask=true;syncCap()}render()});
+
+/* ---------- 底部面板 ---------- */
+function openSheet(html){$('sheetBody').innerHTML=html;$('veil').classList.add('on');$('sheet').classList.add('on');$('sheet').scrollTop=0}
+function closeSheet(){$('veil').classList.remove('on');$('sheet').classList.remove('on');render()}
+$('veil').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('lb').classList.contains('on'))$('lb').classList.remove('on');else if($('sheet').classList.contains('on'))closeSheet()});
+$('lb').addEventListener('click',()=>$('lb').classList.remove('on'));
+function showPhoto(id){if(!photos.has(id))return;$('lbImg').src=photos.get(id);$('lb').classList.add('on')}
+
+/* ---------- 編輯卡片 ---------- */
+function openEdit(id){
+  const c=byId(id); if(!c)return;
+  const rel=related(c), body=bodyOf(c.text);
+  const storyHref=STORY_URL+'#text='+encodeURIComponent(body||c.text);
+  openSheet(`<div class="big-card" id="ec" style="background:var(--${c.color})">
+    ${c.photos.length?`<div class="thumbs" id="eThumbs">${thumbsHTML(c.photos,true)}</div>`:''}
+    <textarea id="et" aria-label="編輯卡片" placeholder="寫點什麼…">${esc(c.text)}</textarea>
+    <div class="m"><span>${new Date(c.created).toLocaleString('zh-TW',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})} 寫的</span>${c.remind?`<span class="ic${c.remind<=Date.now()&&!c.done?' due':''}">${ICON.bell} 提醒 ${esc(remindText(c.remind))}</span>`:''}</div></div>
+  <div class="row"><div class="picks" id="eCats">${picksHTML(c.cat)}</div></div>
+  <div class="row"><div class="dots" id="eDots">${dotsHTML(c.color)}</div></div>
+  <div class="acts">
+    <button class="act${c.pin?' on':''}" id="ePin">${ICON.pin}<span>${c.pin?'已釘選':'釘選'}</span></button>
+    <button class="act${c.task?' on':''}" id="eTask">${ICON.task}<span>${c.task?(c.done?'已完成':'待辦中'):'待辦'}</span></button>
+    <button class="act${c.remind?' on':''}" id="eRemind">${ICON.bell}<span>提醒</span></button>
+    <button class="act" id="ePhoto">${ICON.photo}<span>照片</span></button>
+    <button class="act" id="eLink">${ICON.link}<span>連結</span></button>
+    <a class="act" id="eStory" href="${esc(storyHref)}" target="_blank" rel="noopener">${ICON.story}<span>做成限動</span></a>
+    <button class="act" id="eCopy">${ICON.copy}<span>複製</span></button>
+    <button class="act warn" id="eDel">${ICON.del}<span>刪除</span></button>
+  </div>
+  ${rel.length?`<h3>相關卡片</h3><div class="rel" id="eRel">${rel.map(r=>`<button class="relc" data-id="${esc(r.id)}" style="background:var(--${r.color})">${ICON.link}<span>${esc((bodyOf(r.text)||r.text||'照片').slice(0,18))}</span></button>`).join('')}<button class="relc add" id="eRelAdd">＋ 連結</button></div>`:''}
+  <button class="primary" id="eDone">完成</button>`);
+  const et=$('et');
+  et.addEventListener('input',()=>{c.text=et.value;touch(c);save()});
+  $('eCats').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;c.cat=b.dataset.k;if(c.cat==='todo')c.task=true;touch(c);save();openEdit(c.id)});
+  $('eDots').addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;c.color=b.dataset.c;touch(c);save();$('ec').style.background=`var(--${c.color})`;$('eDots').innerHTML=dotsHTML(c.color)});
+  $('ePin').addEventListener('click',()=>{c.pin=!c.pin;touch(c);save();openEdit(c.id)});
+  $('eTask').addEventListener('click',()=>{if(!c.task){c.task=true;c.done=false}else if(!c.done){c.done=true}else{c.task=false;c.done=false}touch(c);save();openEdit(c.id)});
+  $('eRemind').addEventListener('click',()=>openRemind(c.id));
+  $('ePhoto').addEventListener('click',()=>{photoTarget=c.id;$('photoIn').click()});
+  $('eLink').addEventListener('click',()=>openLinks(c.id));
+  $('eStory').addEventListener('click',()=>{copy(body||c.text,'文字已複製，到限動字卡貼上就好',true)});
+  $('eCopy').addEventListener('click',()=>copy(c.text,'已複製'));
+  $('eDel').addEventListener('click',()=>{const i=cards.indexOf(c);cards.splice(i,1);graves[c.id]=Date.now();save();closeSheet();
+    toast('已刪除','復原',()=>{delete graves[c.id];cards.splice(Math.min(i,cards.length),0,c);touch(c);save();render()})});
+  $('eDone').addEventListener('click',()=>{if(!c.text.trim()&&!c.photos.length){cards.splice(cards.indexOf(c),1);graves[c.id]=Date.now();save()}closeSheet()});
+  const th=$('eThumbs'); if(th)th.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){e.stopPropagation();c.photos.splice(+x.dataset.x,1);touch(c);save();openEdit(c.id);return}const t=e.target.closest('.thumb');if(t)showPhoto(t.dataset.p)});
+  const rl=$('eRel'); if(rl)rl.addEventListener('click',e=>{if(e.target.closest('#eRelAdd')){openLinks(c.id);return}const r=e.target.closest('.relc[data-id]');if(r)openEdit(r.dataset.id)});
+}
+
+/* ---------- 提醒 ---------- */
+function openRemind(id){
+  const c=byId(id); if(!c)return;
+  const at=(dDay,h,m=0)=>{const d=new Date();d.setDate(d.getDate()+dDay);d.setHours(h,m,0,0);return d.getTime()};
+  const sat=(()=>{const d=new Date();let k=(6-d.getDay()+7)%7;if(k===0&&d.getHours()>=10)k=7;return at(k,10)})();
+  const tonight=new Date().getHours()<20?at(0,20):at(1,20);
+  const opts=[['1 小時後',Date.now()+36e5],[new Date().getHours()<20?'今晚 8:00':'明晚 8:00',tonight],['明天早上 9:00',at(1,9)],['週六 10:00',sat]];
+  const t=c.remind||at(1,9), title=(bodyOf(c.text)||c.text).split('\n')[0].slice(0,40)||'卡片筆記盒提醒';
+  const g=new Date(t), pad=n=>String(n).padStart(2,'0'), gs=`${g.getFullYear()}${pad(g.getMonth()+1)}${pad(g.getDate())}T${pad(g.getHours())}${pad(g.getMinutes())}00`, ge=new Date(t+30*6e4), gee=`${ge.getFullYear()}${pad(ge.getMonth()+1)}${pad(ge.getDate())}T${pad(ge.getHours())}${pad(ge.getMinutes())}00`;
+  const gcal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${gs}/${gee}&details=${encodeURIComponent(c.text)}`;
+  openSheet(`<h2>提醒我</h2><p>${c.remind?'目前設定：'+esc(remindText(c.remind)):'選一個時間'}</p>
+  <div class="quick" id="rq">${opts.map(([l,v])=>`<button data-t="${v}">${l}</button>`).join('')}</div>
+  <h3>或自己選時間</h3><input class="field" type="datetime-local" id="rt" value="${localInput(t)}">
+  <button class="primary" id="rSet">設定提醒</button>
+  ${c.remind?`<a class="ghost" href="${esc(gcal)}" target="_blank" rel="noopener">也加到 Google 日曆（最準時）</a><button class="ghost" id="rIcs">下載行事曆檔（iPhone 行事曆）</button><button class="ghost" id="rOff" style="color:var(--rose-d)">取消提醒</button>`:''}
+  <button class="ghost" id="rBack">返回卡片</button>
+  <p style="margin-top:14px">App 開著或剛用過時會跳通知；想要一定準時，建議再加到手機行事曆。</p>`);
+  const setTo=ts=>{if(!ts||isNaN(ts))return toast('請選一個時間');c.remind=ts;c.reminded=false;touch(c);save();askNotify();openRemind(c.id);toast('提醒設好了：'+remindText(ts))};
+  $('rq').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setTo(+b.dataset.t)});
+  $('rSet').addEventListener('click',()=>setTo(new Date($('rt').value).getTime()));
+  $('rBack').addEventListener('click',()=>openEdit(c.id));
+  const off=$('rOff'); if(off)off.addEventListener('click',()=>{c.remind=0;c.reminded=false;touch(c);save();openEdit(c.id);toast('已取消提醒')});
+  const ics=$('rIcs'); if(ics)ics.addEventListener('click',()=>{
+    const s=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//cardbox//TW\r\nBEGIN:VEVENT\r\nUID:${c.id}@cardbox\r\nDTSTAMP:${gs}\r\nDTSTART:${gs}\r\nDTEND:${gee}\r\nSUMMARY:${title.replace(/[,;\\]/g,' ')}\r\nDESCRIPTION:${c.text.replace(/\n/g,'\\n').replace(/[,;]/g,' ')}\r\nBEGIN:VALARM\r\nTRIGGER:PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:提醒\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
+    download(new Blob([s],{type:'text/calendar'}),'提醒.ics');
+  });
+}
+function askNotify(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
+function checkReminders(){
+  const now=Date.now();let hit=false;
+  cards.forEach(c=>{if(c.remind&&!c.reminded&&!c.done&&c.remind<=now){
+    c.reminded=true;touch(c);hit=true;
+    const msg=(bodyOf(c.text)||c.text).split('\n')[0].slice(0,60)||'有一張卡片的提醒到了';
+    try{if('Notification' in window&&Notification.permission==='granted'){if(swReg)swReg.showNotification('卡片筆記盒',{body:msg,icon:'icon-192.png',tag:c.id});else new Notification('卡片筆記盒',{body:msg,tag:c.id})}}catch(e){}
+    toast('提醒：'+msg,'查看',()=>openEdit(c.id));
+  }});
+  if(hit){save();render()}
+}
+
+/* ---------- 卡片連結 ---------- */
+function openLinks(id,q=''){
+  const c=byId(id); if(!c)return;
+  const linked=x=>c.links.includes(x.id)||x.links.includes(c.id);
+  const list=cards.filter(x=>x.id!==c.id&&(!q||x.text.toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>(linked(b)-linked(a))||(b.created-a.created));
+  openSheet(`<h2>連結到其他卡片</h2><p>相關的點子串在一起，之後點一下就能跳過去。</p>
+  <input class="field" id="lq" type="search" placeholder="找卡片" value="${esc(q)}">
+  <div class="picklist" id="ll">${list.map(x=>`<button class="pl" data-id="${esc(x.id)}" style="background:var(--${x.color})"><span class="chk" aria-pressed="${linked(x)}">${ICON.check}</span><span>${esc((bodyOf(x.text)||x.text||'照片').replace(/\n/g,' '))}</span></button>`).join('')||'<p>沒有其他卡片</p>'}</div>
+  <button class="primary" id="lDone">完成</button>`);
+  $('lq').addEventListener('input',e=>{const v=e.target.value;openLinks(id,v);const f=$('lq');f.focus();f.setSelectionRange(v.length,v.length)});
+  $('ll').addEventListener('click',e=>{const b=e.target.closest('.pl');if(!b)return;const x=byId(b.dataset.id);
+    if(linked(x)){c.links=c.links.filter(i=>i!==x.id);x.links=x.links.filter(i=>i!==c.id);touch(x)}else c.links.push(x.id);
+    touch(c);save();b.querySelector('.chk').setAttribute('aria-pressed',linked(x))});
+  $('lDone').addEventListener('click',()=>openEdit(c.id));
+}
+
+/* ---------- 隨機抽一張 ---------- */
+function openRandom(prev){
+  const pool=cards.filter(c=>c.id!==prev&&!c.done); const list=pool.length?pool:cards;
+  if(!list.length){toast('盒子空空的，先寫一張吧');return}
+  const c=list[Math.floor(Math.random()*list.length)], ph=c.photos.find(p=>photos.has(p));
+  openSheet(`<h2>抽到這一張</h2><p>${when(c.created)}寫的</p><div class="big-card view" style="background:var(--${c.color})">${ph?`<img src="${photos.get(ph)}" alt="">`:''}${esc(c.text)}</div>
+  <button class="primary" id="rAgain">再抽一張</button><button class="ghost" id="rEdit">打開這張</button>`);
+  $('rEdit').addEventListener('click',()=>openEdit(c.id));
+  $('rAgain').addEventListener('click',()=>openRandom(c.id));
+}
+$('randBtn').addEventListener('click',()=>openRandom());
+
+/* ---------- 選單 ---------- */
+function openMenu(){
+  const st=Sync.status();
+  openSheet(`<h2>設定</h2><p>小卡存在這支手機裡。登入 Google 就能在手機、電腦之間同步。</p>
+  <div class="list">
+    <button class="ghost" id="mSync">${st.user?'Google 同步中':'用 Google 登入同步'}<small>${esc(st.user?st.user:st.ready?'':'尚未設定')}</small></button>
+    ${st.user?'<button class="ghost" id="mOut">登出 Google</button>':''}
+    <button class="ghost" id="mCats">管理分類</button>
+    <button class="ghost" id="mExport">下載備份檔</button>
+    <button class="ghost" id="mCopy">複製備份文字</button>
+    <button class="ghost" id="mImport">從備份檔還原</button>
+    <button class="ghost" id="mPaste">貼上備份文字還原</button>
+    ${cards.some(c=>c.sample)?'<button class="ghost warn" id="mSample">刪除範例卡片</button>':''}
+  </div><button class="primary" id="mClose">關閉</button>`);
+  $('mSync').addEventListener('click',()=>{if(st.user){toast('已登入，卡片會自動同步');return}Sync.signIn()});
+  const mo=$('mOut'); if(mo)mo.addEventListener('click',()=>{Sync.signOut();closeSheet()});
+  $('mCats').addEventListener('click',openCats);
+  $('mExport').addEventListener('click',()=>{const d=new Date();download(new Blob([JSON.stringify(backupData())],{type:'application/json'}),`卡片筆記盒備份-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`)});
+  $('mCopy').addEventListener('click',()=>copy(JSON.stringify(backupData()),'已複製，貼到記事本存起來'));
+  $('mImport').addEventListener('click',()=>$('fileIn').click());
+  $('mPaste').addEventListener('click',()=>{
+    openSheet(`<h2>貼上備份文字</h2><p>會和現在的小卡合併，重複的不會多出來。</p><textarea class="backup" id="pasteBox" placeholder="把備份文字貼在這裡"></textarea><button class="primary" id="pGo">還原</button><button class="ghost" id="pCancel">取消</button>`);
+    $('pCancel').addEventListener('click',closeSheet);$('pGo').addEventListener('click',()=>importText($('pasteBox').value));
+  });
+  const ms=$('mSample'); if(ms)ms.addEventListener('click',()=>{cards.filter(c=>c.sample).forEach(c=>graves[c.id]=Date.now());cards=cards.filter(c=>!c.sample);save();closeSheet();toast('範例卡片已刪除')});
+  $('mClose').addEventListener('click',closeSheet);
+}
+$('menuBtn').addEventListener('click',openMenu);
+function openCats(){
+  openSheet(`<h2>管理分類</h2><p>直接點名字就能改名；刪除分類不會刪掉卡片。</p><div class="list" id="catList">${cats.map(c=>`<div class="catrow" data-id="${esc(c.id)}"><i style="background:${esc(c.color)}"></i><input value="${esc(c.name)}" maxlength="10" aria-label="分類名稱"><button class="cdel" aria-label="刪除分類">${ICON.del}</button></div>`).join('')}
+  <div class="catrow add"><i style="background:${PALETTE[cats.length%PALETTE.length]}"></i><input id="newCat" placeholder="新增分類，例如：讀書" maxlength="10"><button id="addCat">新增</button></div></div>
+  <button class="primary" id="cDone">完成</button>`);
+  $('catList').addEventListener('input',e=>{const r=e.target.closest('.catrow[data-id]');if(!r)return;const c=catOf(r.dataset.id),v=e.target.value.trim();if(c&&v){c.name=v;saveCats()}});
+  $('catList').addEventListener('click',e=>{const b=e.target.closest('.cdel');if(!b)return;const id=b.closest('.catrow').dataset.id;cats=cats.filter(c=>c.id!==id);cards.forEach(c=>{if(c.cat===id){c.cat='';touch(c)}});if(capCat===id)capCat='';saveCats();save();syncCap();openCats();toast('已刪除分類')});
+  const add=()=>{const v=$('newCat').value.trim();if(!v)return;cats.push({id:uid(),name:v,color:PALETTE[cats.length%PALETTE.length]});saveCats();syncCap();openCats()};
+  $('addCat').addEventListener('click',add);
+  $('newCat').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}});
+  $('cDone').addEventListener('click',()=>{syncCap();closeSheet()});
+}
+
+/* ---------- 備份 ---------- */
+function backupData(){const p={};cards.forEach(c=>c.photos.forEach(id=>{if(photos.has(id))p[id]=photos.get(id)}));return{app:'cardbox',version:2,cards,cats,photos:p}}
+$('fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(importText);e.target.value=''});
+function importText(txt){
+  try{const data=JSON.parse(txt);const arr=Array.isArray(data)?data:data&&data.cards;if(!Array.isArray(arr))throw 0;
+    if(Array.isArray(data.cats)){data.cats.forEach(k=>{if(k&&k.id&&k.name&&!catOf(k.id))cats.push({id:String(k.id),name:String(k.name).slice(0,10),color:PALETTE.includes(k.color)?k.color:PALETTE[cats.length%PALETTE.length]})});saveCats()}
+    if(data.photos&&typeof data.photos==='object')Object.entries(data.photos).forEach(([k,v])=>{if(typeof v==='string'&&v.startsWith('data:image/')&&!photos.has(k)){photos.set(k,v);idb.put(k,v)}});
+    const have=new Set(cards.map(c=>c.id));let n=0;
+    arr.forEach(c=>{if(c&&typeof c.text==='string'&&c.id&&!have.has(String(c.id))){const x=norm(c);delete x.sample;cards.push(x);delete graves[x.id];n++}});
+    save();syncCap();closeSheet();toast(`已還原 ${n} 張小卡`);
+  }catch(e){toast('看不懂這份備份，請確認內容完整')}
+}
+
+/* ---------- 小工具 ---------- */
+function download(blob,name){try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('已下載')}catch(e){toast('無法下載，請改用複製')}}
+function copy(t,msg,quiet){try{navigator.clipboard.writeText(t).then(()=>toast(msg),()=>{if(!quiet)toast('無法複製，請長按文字複製')})}catch(e){if(!quiet)toast('無法複製，請長按文字複製')}}
+function toast(msg,label,fn){
+  $('toastMsg').textContent=msg;toastFn=fn||null;$('toastBtn').hidden=!label;$('toastBtn').textContent=label||'';$('toast').classList.add('on');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),label?5000:2200);
+}
+$('toastBtn').addEventListener('click',()=>{const f=toastFn;toastFn=null;$('toast').classList.remove('on');if(f)f()});
+
+/* ---------- Google 同步（Firebase） ---------- */
+const Sync=(()=>{
+  let fb=null, user=null, base=null, unsubs=[], timer=null, synced=ls.get(SKEY,{cards:{},photos:{},cats:0});
+  const cfg=()=>window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey?window.FIREBASE_CONFIG:null;
+  const V='10.14.1', src=n=>`https://cdn.jsdelivr.net/npm/firebase@${V}/firebase-${n}-compat.js`;
+  const loadJs=s=>new Promise((res,rej)=>{const e=document.createElement('script');e.src=s;e.onload=res;e.onerror=rej;document.head.appendChild(e)});
+  const saveSynced=()=>ls.set(SKEY,synced);
+  async function init(){
+    if(!cfg())return;
+    try{for(const n of['app','auth','firestore'])await loadJs(src(n));
+      fb=window.firebase;fb.initializeApp(cfg());
+      fb.auth().getRedirectResult().catch(()=>{});
+      fb.auth().onAuthStateChanged(u=>{user=u;$('syncBadge').hidden=!u;if(u)start();else stop()});
+    }catch(e){fb=null}
+  }
+  function signIn(){
+    if(!cfg()){openSheet(`<h2>Google 同步</h2><p>同步功能要等 App 放上正式網址、接好 Google 帳號之後才能用。部署時我會一起幫你設定好。</p><button class="primary" id="sOk">知道了</button>`);$('sOk').addEventListener('click',closeSheet);return}
+    if(!fb){toast('同步還在準備中，請稍後再試');return}
+    const p=new fb.auth.GoogleAuthProvider(), standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+    (standalone?fb.auth().signInWithRedirect(p):fb.auth().signInWithPopup(p).catch(e=>e.code==='auth/popup-blocked'?fb.auth().signInWithRedirect(p):Promise.reject(e)))
+      .then(()=>{closeSheet();toast('登入成功，開始同步')}).catch(()=>toast('登入沒有完成，請再試一次'));
+  }
+  function signOut(){if(fb)fb.auth().signOut().then(()=>toast('已登出，卡片仍保留在這支手機'))}
+  function start(){
+    stop();base=fb.firestore().collection('users').doc(user.uid);
+    unsubs.push(base.collection('cards').onSnapshot(snap=>{
+      let changed=false;
+      snap.docChanges().forEach(ch=>{const id=ch.doc.id, r=ch.doc.data(), ru=+r.updated||0, l=byId(id);
+        if(r.deleted){if(l&&l.updated<=ru){cards.splice(cards.indexOf(l),1);changed=true}graves[id]=Math.max(graves[id]||0,ru);synced.cards[id]=Math.max(synced.cards[id]||0,ru);return}
+        if(graves[id]&&graves[id]>=ru)return;
+        if(!l||l.updated<ru){const x=norm({...r,id});if(l)cards[cards.indexOf(l)]=x;else cards.push(x);delete graves[id];changed=true;x.photos.forEach(p=>{if(!photos.has(p))getPhoto(p)})}
+        if(!l||l.updated<=ru)synced.cards[id]=ru;
+      });
+      saveSynced();if(changed){ls.set(KEY,cards);ls.set(GKEY,graves);render()}schedule();
+    },()=>{}));
+    unsubs.push(base.collection('meta').doc('cats').onSnapshot(d=>{const r=d.exists?d.data():null;if(r&&Array.isArray(r.cats)&&(+r.updated||0)>catsTs){cats=r.cats;catsTs=+r.updated;ls.set(CKEY,cats);ls.set(CTS,catsTs);synced.cats=catsTs;saveSynced();syncCap();render()}schedule()},()=>{}));
+  }
+  function stop(){unsubs.forEach(u=>u());unsubs=[];base=null}
+  function getPhoto(id){if(!base)return;base.collection('photos').doc(id).get().then(d=>{const v=d.exists&&d.data().data;if(v){photos.set(id,v);idb.put(id,v);render()}}).catch(()=>{})}
+  function schedule(){if(!base)return;clearTimeout(timer);timer=setTimeout(push,1200)}
+  async function push(){
+    if(!base)return;
+    const db=fb.firestore(), batch=db.batch(), done={}, ph=[];let n=0;
+    cards.forEach(c=>{if(c.updated>(synced.cards[c.id]||0)&&n<450){const {sample,...data}=c;batch.set(base.collection('cards').doc(c.id),data);done[c.id]=c.updated;n++;c.photos.forEach(p=>{if(!synced.photos[p]&&photos.has(p))ph.push(p)})}});
+    Object.entries(graves).forEach(([id,t])=>{if(t>(synced.cards[id]||0)&&n<450){batch.set(base.collection('cards').doc(id),{deleted:true,updated:t});done[id]=t;n++}});
+    let catDone=0;if(catsTs>(synced.cats||0)){batch.set(base.collection('meta').doc('cats'),{cats,updated:catsTs});catDone=catsTs;n++}
+    try{
+      for(const p of ph){await base.collection('photos').doc(p).set({data:photos.get(p)});synced.photos[p]=1}
+      if(n){await batch.commit();Object.assign(synced.cards,done);if(catDone)synced.cats=catDone}
+      saveSynced();
+    }catch(e){/* 沒網路時下次再試 */}
+  }
+  return{init,signIn,signOut,schedule,status:()=>({ready:!!cfg(),user:user&&(user.email||user.displayName||'已登入')})};
+})();
+
+/* ---------- 啟動 ---------- */
+load();
+capText.value=ls.get(DRAFT,'')||'';
+syncCap();autoGrow(capText);render();
+idb.all().then(m=>{
+  m.forEach((v,k)=>photos.set(k,v));
+  render();
+});
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{})}catch(e){}
+Sync.init();
+checkReminders();
+setInterval(()=>{checkReminders();render()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkReminders();render()}});
+}
+</script>
+</body>
+</html>
