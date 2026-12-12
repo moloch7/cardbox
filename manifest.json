@@ -1,7 +1,7 @@
 {
-  "name": "卡片筆記盒",
-  "short_name": "筆記盒",
-  "description": "隨手記下想法，存成一張張可愛的小卡。",
+  "name": "小本本",
+  "short_name": "小本本",
+  "description": "隨手記下想法，記在可愛的小本本裡。",
   "lang": "zh-Hant-TW",
   "start_url": "./",
   "scope": "./",

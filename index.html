@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>卡片筆記盒</title>
-<meta name="claude:search" content="卡片筆記盒是一個隨手記的手機筆記 App：打字或用語音記下一句話、加照片，存成一張粉彩小卡。可以自訂分類、#標籤、搜尋、釘選、待辦打勾、設定提醒、卡片互相連結，還能隨機抽一張舊卡片、一鍵把文字送去做 IG 限動字卡，並用 Google 登入跨裝置同步。圓體字、淺色粉嫩的整齊兩欄卡片，搭配一個會眨眼的小盒子吉祥物。">
+<title>小本本</title>
+<meta name="claude:search" content="小本本是一個隨手記的手機筆記 App：打字或用語音記下一句話、加照片，存成一張粉彩小卡。可以自訂分類、#標籤、搜尋、釘選、待辦打勾、設定提醒、卡片互相連結，還能把拍歪的書頁照片擺正、四角拉正、裁切、變清楚，抓出文字挑一段存成摘句卡，隨機抽一張舊卡片、一鍵把文字送去做 IG 限動字卡，並用 Google 登入跨裝置同步。圓體字、淺色粉嫩的整齊兩欄卡片，搭配一個會眨眼的小筆記本吉祥物。">
 <meta name="theme-color" content="#fdfbfa">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="筆記盒">
+<meta name="apple-mobile-web-app-title" content="小本本">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffe8ec'/%3E%3Crect x='19' y='12' width='26' height='20' rx='5' fill='%23fff6d6'/%3E%3Cpath d='M12 26h40l-3 26a4 4 0 0 1-4 3.5H19a4 4 0 0 1-4-3.5z' fill='%23f4909f'/%3E%3Ccircle cx='26' cy='38' r='2.4' fill='%234f4256'/%3E%3Ccircle cx='38' cy='38' r='2.4' fill='%234f4256'/%3E%3Cpath d='M28.5 43q3.5 3 7 0' stroke='%234f4256' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffe8ec'/%3E%3Crect x='14' y='8' width='38' height='48' rx='7' fill='%23f4909f'/%3E%3Cg fill='%23fff6d6'%3E%3Crect x='10' y='15' width='9' height='4' rx='2'/%3E%3Crect x='10' y='25' width='9' height='4' rx='2'/%3E%3Crect x='10' y='35' width='9' height='4' rx='2'/%3E%3Crect x='10' y='45' width='9' height='4' rx='2'/%3E%3C/g%3E%3Ccircle cx='29' cy='34' r='2.6' fill='%234f4256'/%3E%3Ccircle cx='41' cy='34' r='2.6' fill='%234f4256'/%3E%3Cpath d='M32 40q3 2.8 6 0' stroke='%234f4256' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
@@ -51,15 +51,17 @@ svg{flex:none}
 </style>
 <header class="top">
   <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true">
-    <rect x="18" y="8" width="26" height="22" rx="5" fill="var(--c1)" transform="rotate(-8 31 19)"/>
-    <rect x="24" y="10" width="24" height="20" rx="5" fill="var(--c3)" transform="rotate(7 36 20)"/>
-    <path d="M10 26h44l-3.2 27a5 5 0 0 1-5 4.4H18.2a5 5 0 0 1-5-4.4z" fill="var(--rose)"/>
-    <ellipse class="eye" cx="25" cy="39" rx="2.6" ry="3" fill="#4f4256"/>
-    <ellipse class="eye" cx="39" cy="39" rx="2.6" ry="3" fill="#4f4256"/>
-    <circle cx="19.5" cy="45" r="3" fill="#ffc2cd"/><circle cx="44.5" cy="45" r="3" fill="#ffc2cd"/>
-    <path d="M28.5 44.5q3.5 3.2 7 0" stroke="#4f4256" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <rect x="15" y="8" width="38" height="48" rx="7" fill="#e06d82"/>
+    <rect x="12" y="6" width="38" height="48" rx="7" fill="var(--rose)"/>
+    <rect x="12" y="6" width="9" height="48" rx="4" fill="#e9798c"/>
+    <g fill="#fff6d6"><rect x="8" y="13" width="9" height="4" rx="2"/><rect x="8" y="23" width="9" height="4" rx="2"/><rect x="8" y="33" width="9" height="4" rx="2"/><rect x="8" y="43" width="9" height="4" rx="2"/></g>
+    <rect x="25" y="13" width="19" height="9" rx="3" fill="#fff6d6"/>
+    <ellipse class="eye" cx="28.5" cy="33" rx="2.4" ry="2.8" fill="#4f4256"/>
+    <ellipse class="eye" cx="40.5" cy="33" rx="2.4" ry="2.8" fill="#4f4256"/>
+    <circle cx="24.5" cy="38.5" r="2.6" fill="#ffc2cd"/><circle cx="44.5" cy="38.5" r="2.6" fill="#ffc2cd"/>
+    <path d="M31.5 38q3 2.8 6 0" stroke="#4f4256" stroke-width="2.1" fill="none" stroke-linecap="round"/>
   </svg>
-  <h1>卡片筆記盒<small id="count">　</small></h1>
+  <h1>小本本<small id="count">　</small></h1>
   <button class="round" id="randBtn" aria-label="隨機抽一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></button>
   <button class="round" id="menuBtn" aria-label="備份與設定"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg><span class="badge" id="syncBadge" hidden></span></button>
 </header>
@@ -223,11 +225,50 @@ i.d{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{flex:none;border:0;background:var(--rose);color:#fff;border-radius:999px;height:32px;padding:0 14px}
 .toast button[hidden]{display:none}
+.pe-wrap{background:#3a2f3d;border-radius:18px;padding:14px;display:flex;justify-content:center;margin-top:10px}
+.pe-stage{position:relative;line-height:0;touch-action:none;max-width:100%;overflow:hidden}
+.pe-stage canvas{max-width:100%;max-height:46vh;display:block}
+.pe-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:100% 10%,10% 100%;opacity:0;transition:opacity .2s}
+.pe-stage.grid::after{opacity:1}
+.pe-crop{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(30,20,30,.5);cursor:move}
+.pe-crop i{position:absolute;width:24px;height:24px;border:4px solid #fff}
+.pe-crop i::before{content:"";position:absolute;inset:-12px}
+.pe-crop i[data-h=nw]{left:-5px;top:-5px;border-right:0;border-bottom:0;cursor:nwse-resize}
+.pe-crop i[data-h=ne]{right:-5px;top:-5px;border-left:0;border-bottom:0;cursor:nesw-resize}
+.pe-crop i[data-h=sw]{left:-5px;bottom:-5px;border-right:0;border-top:0;cursor:nesw-resize}
+.pe-crop i[data-h=se]{right:-5px;bottom:-5px;border-left:0;border-top:0;cursor:nwse-resize}
+.pe-angle{display:flex;align-items:center;gap:8px;margin-top:12px}
+.pe-angle input{flex:1;accent-color:var(--rose);height:44px}
+.pe-angle span{width:50px;text-align:center;font-size:14px;color:var(--soft)}
+.pe-angle button{width:44px;height:44px;border:0;border-radius:50%;background:var(--surface);display:grid;place-items:center;box-shadow:var(--shadow)}
+.pe-angle button svg{width:20px;height:20px}
+.qlist{display:grid;gap:8px}
+.qp{text-align:left;border:2px solid transparent;border-radius:16px;background:var(--surface);padding:12px 14px;font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.qp[aria-pressed=true]{border-color:var(--rose);background:var(--c2)}
+.qp .star{color:#e0a020;margin-right:4px}
+.qbox{height:auto;min-height:120px;padding:12px 14px;line-height:1.65;resize:vertical}
+.spin{width:44px;height:44px;margin:30px auto;border-radius:50%;border:4px solid var(--line);border-top-color:var(--rose);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cf{position:fixed;inset:0;z-index:45;background:#2b2430;color:#fff;display:none;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.cf.on{display:flex}
+.cf-top{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.cf-top h2{flex:1;margin:0;font-size:17px;font-weight:400;text-align:center}
+.cf-top button{min-width:64px;height:44px;border:0;border-radius:999px;background:transparent;color:#fff;font-size:15px;padding:0 14px}
+.cf-top .go{background:var(--rose)}
+.cf-stage{flex:1;min-height:200px;position:relative}
+.cf-stage canvas{position:absolute;inset:0;touch-action:none}
+.cf-hint{text-align:center;font-size:14px;color:#e8dbe4;padding:10px 16px 16px}
+.phint{font-size:12px;color:var(--soft);margin:-4px 0 8px}
 .toast:has(button[hidden]){padding-right:18px}
 </style>
 <div class="veil" id="veil"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="卡片"><div class="grab"></div><div id="sheetBody"></div></section>
 <div class="lb" id="lb"><img id="lbImg" alt="照片"></div>
+<section class="cf" id="cf" role="dialog" aria-modal="true" aria-label="四角拉正">
+  <div class="cf-top"><button id="cfCancel">取消</button><h2>四角拉正</h2><button class="go" id="cfApply">套用</button></div>
+  <div class="cf-stage" id="cfStage"><canvas id="cfCv"></canvas></div>
+  <div class="cf-hint">拖曳四個圓點，對準書頁的四個角。斜著拍的書頁也會被拉成正面平整的樣子。</div>
+</section>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastBtn" hidden></button></div>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 <input type="file" id="photoIn" accept="image/*" multiple hidden>
@@ -262,9 +303,16 @@ const ICON={
   del:S('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>'),
   check:S('<path d="m5 12.5 4.5 4.5L19 7.5"/>',3.2),
   chev:S('<path d="m9 6 6 6-6 6"/>',2.4),
+  rotL:S('<path d="M4 4v5h5"/><path d="M4.6 9A8 8 0 1 1 6 17"/>'),
+  rotR:S('<path d="M20 4v5h-5"/><path d="M19.4 9A8 8 0 1 0 18 17"/>'),
+  magic:S('<path d="M4 20 15 9"/><path d="m14 3 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/><path d="m19 11 .7 1.3L21 13l-1.3.7L19 15l-.7-1.3L17 13l1.3-.7z"/>'),
+  sun:S('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  reset:S('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),
+  zoom:S('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>'),
+  text:S('<path d="M4 7V4h16v3M12 4v16M9 20h6"/>'),
   tape:'<svg class="tape" viewBox="0 0 14 22"><rect width="14" height="22" rx="3" fill="#f4909f" opacity=".85"/></svg>'
 };
-const EMPTY_BOX='<svg viewBox="0 0 64 64"><path d="M10 26h44l-3.2 27a5 5 0 0 1-5 4.4H18.2a5 5 0 0 1-5-4.4z" fill="var(--c2)"/><circle cx="25" cy="39" r="2.4" fill="#4f4256"/><circle cx="39" cy="39" r="2.4" fill="#4f4256"/><path d="M29 45q3-2 6 0" stroke="#4f4256" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const EMPTY_BOX='<svg viewBox="0 0 64 64"><rect x="14" y="8" width="38" height="48" rx="7" fill="var(--c2)"/><g fill="#f4909f"><rect x="10" y="15" width="9" height="4" rx="2"/><rect x="10" y="25" width="9" height="4" rx="2"/><rect x="10" y="35" width="9" height="4" rx="2"/><rect x="10" y="45" width="9" height="4" rx="2"/></g><circle cx="29" cy="33" r="2.4" fill="#4f4256"/><circle cx="41" cy="33" r="2.4" fill="#4f4256"/><path d="M32 40q3-2 6 0" stroke="#4f4256" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 
 let cats=[], catsTs=0, cards=[], graves={}, photos=new Map();
 let capCat='', capColor='c1', capTask=false, capPhotos=[];
@@ -356,7 +404,7 @@ function render(){
   $('count').textContent=`${d.getMonth()+1}月${d.getDate()}日 星期${'日一二三四五六'[d.getDay()]} · ${cards.length} 張小卡`;
   $('wall').innerHTML=open.map(cardHTML).join('');
   const e=$('empty');
-  if(!open.length){e.hidden=false;e.innerHTML=EMPTY_BOX+(cards.length?(done.length?'都完成了，好棒！':'找不到符合的小卡'):'盒子空空的，寫下第一張吧')}else e.hidden=true;
+  if(!open.length){e.hidden=false;e.innerHTML=EMPTY_BOX+(cards.length?(done.length?'都完成了，好棒！':'找不到符合的小卡'):'小本本還是空的，寫下第一張吧')}else e.hidden=true;
   $('doneBar').hidden=!done.length;$('doneBar').setAttribute('aria-expanded',showDone);$('doneBar').innerHTML=ICON.chev+`已完成 ${done.length} 張`;
   $('doneWall').hidden=!showDone||!done.length;$('doneWall').innerHTML=showDone?done.map(cardHTML).join(''):'';
 }
@@ -377,7 +425,7 @@ function syncCap(){
   $('capDots').innerHTML=dotsHTML(capColor);$('capCats').innerHTML=picksHTML(capCat);
   $('capTaskBtn').setAttribute('aria-pressed',capTask);
   $('capThumbRow').style.display=capPhotos.length?'flex':'none';
-  $('capThumbs').innerHTML=capPhotos.map((p,i)=>`<div class="thumb"><img src="${p}" alt=""><button data-x="${i}" aria-label="移除照片">×</button></div>`).join('');
+  $('capThumbs').innerHTML=capPhotos.map((p,i)=>`<div class="thumb view" data-i="${i}" title="點一下可以擺正、裁切、抓文字"><img src="${p}" alt=""><button data-x="${i}" aria-label="移除照片">×</button></div>`).join('');
 }
 function autoGrow(el){el.style.height='44px';if(el.value)el.style.height=Math.max(44,el.scrollHeight)+'px'}
 capText.addEventListener('input',()=>{syncCap();autoGrow(capText);ls.set(DRAFT,capText.value)});
@@ -386,15 +434,19 @@ $('capture').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.
 $('capDots').addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;capColor=b.dataset.c;syncCap();capText.focus()});
 $('capCats').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;capCat=b.dataset.k;if(capCat==='todo')capTask=true;syncCap();capText.focus()});
 $('capTaskBtn').addEventListener('click',()=>{capTask=!capTask;syncCap();capText.focus()});
-$('capThumbs').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;capPhotos.splice(+b.dataset.x,1);syncCap()});
+$('capThumbs').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){capPhotos.splice(+b.dataset.x,1);syncCap();return}const t=e.target.closest('.thumb[data-i]');if(t)editCapPhoto(+t.dataset.i)});
 let photoTarget=null;
 $('capPhotoBtn').addEventListener('click',()=>{photoTarget=null;$('photoIn').click()});
 $('photoIn').addEventListener('change',async e=>{
   const files=[...e.target.files];e.target.value='';if(!files.length)return;
   toast('照片處理中…');
   for(const f of files){try{const data=await compress(f);if(photoTarget){const c=byId(photoTarget);if(c){c.photos.push(addPhoto(data));touch(c)}}else capPhotos.push(data)}catch(err){toast('有一張照片讀不到')}}
-  if(photoTarget){save();openEdit(photoTarget)}else syncCap();
-  toast('照片加好了');
+  const tgt=photoTarget;
+  if(tgt){save();openEdit(tgt)}else syncCap();
+  if(files.length===1){
+    if(tgt){const c=byId(tgt),pid=c&&c.photos[c.photos.length-1];toast('照片加好了','擺正／抓字',()=>pid&&editCardPhoto(c,pid))}
+    else{const i=capPhotos.length-1;toast('照片加好了','擺正／抓字',()=>i>=0&&editCapPhoto(i))}
+  }else toast('照片加好了，點照片可以調整');
 });
 $('saveBtn').addEventListener('click',addCard);
 function addCard(){
@@ -404,7 +456,7 @@ function addCard(){
   cards.unshift(norm({id:uid(),text,color:capColor,cat:capCat,task:capTask||capCat==='todo',photos:capPhotos.map(addPhoto),created:now,updated:now}));
   capPhotos=[];capTask=false;capText.value='';autoGrow(capText);ls.set(DRAFT,'');
   if((filter!=='all'&&filter!=='cat:'+capCat)||query){filter='all';query='';$('q').value='';$('qClear').style.display='none'}
-  save();syncCap();render();capText.blur();toast('放進盒子囉');
+  save();syncCap();render();capText.blur();toast('放進小本本囉');
 }
 
 /* ---------- 語音輸入 ---------- */
@@ -433,9 +485,9 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip[data-f]'
 function openSheet(html){$('sheetBody').innerHTML=html;$('veil').classList.add('on');$('sheet').classList.add('on');$('sheet').scrollTop=0}
 function closeSheet(){$('veil').classList.remove('on');$('sheet').classList.remove('on');render()}
 $('veil').addEventListener('click',closeSheet);
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('lb').classList.contains('on'))$('lb').classList.remove('on');else if($('sheet').classList.contains('on'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(CF.isOpen()){CF.close();return}if($('lb').classList.contains('on'))$('lb').classList.remove('on');else if($('sheet').classList.contains('on'))closeSheet()});
 $('lb').addEventListener('click',()=>$('lb').classList.remove('on'));
-function showPhoto(id){if(!photos.has(id))return;$('lbImg').src=photos.get(id);$('lb').classList.add('on')}
+function showSrc(src){$('lbImg').src=src;$('lb').classList.add('on')}
 
 /* ---------- 編輯卡片 ---------- */
 function openEdit(id){
@@ -443,7 +495,7 @@ function openEdit(id){
   const rel=related(c), body=bodyOf(c.text);
   const storyHref=STORY_URL+'#text='+encodeURIComponent(body||c.text);
   openSheet(`<div class="big-card" id="ec" style="background:var(--${c.color})">
-    ${c.photos.length?`<div class="thumbs" id="eThumbs">${thumbsHTML(c.photos,true)}</div>`:''}
+    ${c.photos.length?`<div class="thumbs" id="eThumbs">${thumbsHTML(c.photos,true)}</div><p class="phint">點照片可以擺正、裁切、變清楚，或抓出書上的文字</p>`:''}
     <textarea id="et" aria-label="編輯卡片" placeholder="寫點什麼…">${esc(c.text)}</textarea>
     <div class="m"><span>${new Date(c.created).toLocaleString('zh-TW',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})} 寫的</span>${c.remind?`<span class="ic${c.remind<=Date.now()&&!c.done?' due':''}">${ICON.bell} 提醒 ${esc(remindText(c.remind))}</span>`:''}</div></div>
   <div class="row"><div class="picks" id="eCats">${picksHTML(c.cat)}</div></div>
@@ -474,8 +526,228 @@ function openEdit(id){
   $('eDel').addEventListener('click',()=>{const i=cards.indexOf(c);cards.splice(i,1);graves[c.id]=Date.now();save();closeSheet();
     toast('已刪除','復原',()=>{delete graves[c.id];cards.splice(Math.min(i,cards.length),0,c);touch(c);save();render()})});
   $('eDone').addEventListener('click',()=>{if(!c.text.trim()&&!c.photos.length){cards.splice(cards.indexOf(c),1);graves[c.id]=Date.now();save()}closeSheet()});
-  const th=$('eThumbs'); if(th)th.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){e.stopPropagation();c.photos.splice(+x.dataset.x,1);touch(c);save();openEdit(c.id);return}const t=e.target.closest('.thumb');if(t)showPhoto(t.dataset.p)});
+  const th=$('eThumbs'); if(th)th.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){e.stopPropagation();c.photos.splice(+x.dataset.x,1);touch(c);save();openEdit(c.id);return}const t=e.target.closest('.thumb');if(t&&photos.has(t.dataset.p))editCardPhoto(c,t.dataset.p)});
   const rl=$('eRel'); if(rl)rl.addEventListener('click',e=>{if(e.target.closest('#eRelAdd')){openLinks(c.id);return}const r=e.target.closest('.relc[data-id]');if(r)openEdit(r.dataset.id)});
+}
+
+/* ---------- 照片調整：旋轉、擺正、裁切、變清楚 ---------- */
+let AI=null;
+try{if(window.claude&&window.claude.use)window.claude.use('sample').then(s=>{AI=s||null}).catch(()=>{})}catch(e){}
+const mkCv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function renderTo(st,maxSide,useCrop){
+  const W=st.img.naturalWidth,H=st.img.naturalHeight,sw=st.rot%180?H:W,sh=st.rot%180?W:H;
+  const k=Math.min(1,maxSide/Math.max(sw,sh)),cw=Math.round(sw*k),ch=Math.round(sh*k);
+  const a=Math.abs(st.angle)*Math.PI/180,s=Math.cos(a)+Math.sin(a)*Math.max(sw/sh,sh/sw);
+  let cv=mkCv(cw,ch);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cw,ch);x.imageSmoothingQuality='high';
+  x.translate(cw/2,ch/2);x.rotate((st.rot+st.angle)*Math.PI/180);x.scale(s,s);x.drawImage(st.img,-W*k/2,-H*k/2,W*k,H*k);
+  if(useCrop){const r=st.crop,c2=mkCv(r.w*cw,r.h*ch);c2.getContext('2d').drawImage(cv,r.x*cw,r.y*ch,r.w*cw,r.h*ch,0,0,c2.width,c2.height);cv=c2}
+  if(st.enh)enhance(cv);
+  return cv;
+}
+/* 去陰影＋黑白加強：用模糊後的背景把光線拉平，紙變白、字變黑 */
+function enhance(cv){
+  const w=cv.width,h=cv.height,x=cv.getContext('2d'),d=x.getImageData(0,0,w,h),p=d.data,n=w*h;
+  const s1=mkCv(w/5,h/5);s1.getContext('2d').drawImage(cv,0,0,s1.width,s1.height);
+  const s2=mkCv(s1.width/5,s1.height/5);s2.getContext('2d').drawImage(s1,0,0,s2.width,s2.height);
+  const bg=mkCv(w,h),bx=bg.getContext('2d');bx.imageSmoothingQuality='high';bx.drawImage(s2,0,0,w,h);const b=bx.getImageData(0,0,w,h).data;
+  const g=new Uint8ClampedArray(n),hist=new Uint32Array(256);
+  for(let i=0,j=0;j<n;i+=4,j++){const v=p[i]*.299+p[i+1]*.587+p[i+2]*.114,bv=b[i]*.299+b[i+1]*.587+b[i+2]*.114;const r=clamp(v*255/(bv*.93+1),0,255)|0;g[j]=r;hist[r]++}
+  let acc=0,lo=0;for(let v=0;v<256;v++){acc+=hist[v];if(acc>=n*.01){lo=v;break}}
+  lo=Math.min(lo,200);const lut=new Uint8ClampedArray(256);
+  for(let v=0;v<256;v++)lut[v]=255*Math.pow(clamp((v-lo)/(250-lo),0,1),1.5);
+  for(let i=0,j=0;j<n;i+=4,j++){p[i]=p[i+1]=p[i+2]=lut[g[j]]}
+  x.putImageData(d,0,0);
+}
+/* 自動擺正：找一個角度，讓一行一行的字最整齊 */
+function autoAngle(st){
+  const cv=renderTo({...st,angle:0,enh:false},600,false),w=cv.width,h=cv.height,d=cv.getContext('2d').getImageData(0,0,w,h).data;
+  const g=new Uint8Array(w*h);let sum=0;
+  for(let i=0,j=0;j<w*h;i+=4,j++){g[j]=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)|0;sum+=g[j]}
+  const th=sum/(w*h)*.72,xs=[],ys=[],mx=w*.08|0,my=h*.08|0;
+  for(let y=my;y<h-my;y++)for(let x=mx;x<w-mx;x++)if(g[y*w+x]<th){xs.push(x-w/2);ys.push(y-h/2)}
+  if(xs.length<150)return null;
+  const step=Math.max(1,Math.floor(xs.length/60000)),D=Math.ceil(Math.hypot(w,h)),bins=new Int32Array(2*D+2);
+  const score=deg=>{const a=deg*Math.PI/180,s=Math.sin(a),c=Math.cos(a);bins.fill(0);for(let k=0;k<xs.length;k+=step)bins[(xs[k]*s+ys[k]*c+D)|0]++;let q=0;for(let i=0;i<bins.length;i++)q+=bins[i]*bins[i];return q};
+  let best=0,bs=-1;for(let a=-20;a<=20;a+=.5){const v=score(a);if(v>bs){bs=v;best=a}}
+  const c0=best;for(let a=c0-.5;a<=c0+.5;a+=.1){const v=score(a);if(v>bs){bs=v;best=a}}
+  return Math.round(best*10)/10;
+}
+function openPhotoEdit(src,o){
+  const img=new Image();
+  img.onerror=()=>toast('照片打不開');
+  img.onload=()=>{
+    const st={img,rot:0,angle:0,enh:false,crop:{x:0,y:0,w:1,h:1}};
+    openSheet(`<h2>調整照片</h2><p>拖框框的四個角，只留下想要的那一段。</p>
+    <div class="pe-wrap"><div class="pe-stage" id="peStage"><canvas id="peCv"></canvas><div class="pe-crop" id="peCrop"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div></div>
+    <div class="pe-angle"><button id="peL" aria-label="向左轉 90 度">${ICON.rotL}</button><input type="range" id="peA" min="-20" max="20" step="0.5" value="0" aria-label="微調角度"><span id="peAv">0°</span><button id="peR" aria-label="向右轉 90 度">${ICON.rotR}</button></div>
+    <div class="acts" style="grid-template-columns:repeat(5,minmax(0,1fr))"><button class="act" id="peAuto">${ICON.magic}<span>自動擺正</span></button><button class="act" id="peCorner">${S('<path d="M5 6l14-2 1 15-15 1z"/><circle cx="5" cy="6" r="1.6" fill="currentColor"/><circle cx="19" cy="4" r="1.6" fill="currentColor"/><circle cx="20" cy="19" r="1.6" fill="currentColor"/><circle cx="5" cy="20" r="1.6" fill="currentColor"/>')}<span>四角拉正</span></button><button class="act" id="peEnh">${ICON.sun}<span>變清楚</span></button><button class="act" id="peZoom">${ICON.zoom}<span>看大圖</span></button><button class="act" id="peReset">${ICON.reset}<span>重來</span></button></div>
+    ${AI?'':`<div class="row"><span style="flex:none;font-size:13px;color:var(--soft)">書的排版</span><div class="picks" id="peDir"><button class="pick" data-v="0" aria-pressed="${!ocrVert}">橫排</button><button class="pick" data-v="1" aria-pressed="${ocrVert}">直排</button></div></div>`}
+    <button class="primary" id="peOcr">抓出文字，挑想要的那段話</button><button class="ghost" id="peSave">存好照片</button>
+    <button class="ghost" id="peBack">取消</button>`);
+    const cv=$('peCv'),stage=$('peStage'),box=$('peCrop');
+    const placeCrop=()=>{const r=st.crop;Object.assign(box.style,{left:r.x*100+'%',top:r.y*100+'%',width:r.w*100+'%',height:r.h*100+'%'})};
+    const draw=()=>{const r=renderTo(st,900,false);cv.width=r.width;cv.height=r.height;cv.getContext('2d').drawImage(r,0,0);
+      $('peA').value=st.angle;$('peAv').textContent=(st.angle>0?'+':'')+(+st.angle.toFixed(1))+'°';$('peEnh').classList.toggle('on',st.enh);placeCrop()};
+    let gridT;const grid=()=>{stage.classList.add('grid');clearTimeout(gridT);gridT=setTimeout(()=>stage.classList.remove('grid'),900)};
+    $('peA').addEventListener('input',e=>{st.angle=+e.target.value;grid();draw()});
+    $('peL').addEventListener('click',()=>{st.rot=(st.rot+270)%360;st.crop={x:0,y:0,w:1,h:1};draw()});
+    $('peR').addEventListener('click',()=>{st.rot=(st.rot+90)%360;st.crop={x:0,y:0,w:1,h:1};draw()});
+    $('peAuto').addEventListener('click',()=>{const a=autoAngle(st);if(a==null){toast('看不出字的方向，請用滑桿手動調');return}st.angle=clamp(a,-20,20);grid();draw();toast(a?`轉了 ${a>0?'+':''}${a}°，擺正囉`:'看起來已經是正的了')});
+    $('peEnh').addEventListener('click',()=>{st.enh=!st.enh;draw()});
+    $('peReset').addEventListener('click',()=>{st.rot=0;st.angle=0;st.enh=false;st.crop={x:0,y:0,w:1,h:1};draw()});
+    $('peZoom').addEventListener('click',()=>showSrc(renderTo(st,2000,true).toDataURL('image/jpeg',.85)));
+    $('peBack').addEventListener('click',o.back);
+    const finish=()=>{const out=renderTo(st,2000,true);o.save(out.toDataURL('image/jpeg',.85));return out};
+    $('peSave').addEventListener('click',()=>{finish();toast('照片調整好了');o.back()});
+    const oc=$('peOcr');if(oc)oc.addEventListener('click',()=>{const shown=finish();readText(shown,o,AI?null:renderTo({...st,enh:false},2400,true))});
+    const dir=$('peDir');if(dir)dir.addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;ocrVert=b.dataset.v==='1';ls.set('cardbox-ocrvert',ocrVert);dir.querySelectorAll('.pick').forEach(p=>p.setAttribute('aria-pressed',p===b))});
+    $('peCorner').addEventListener('click',()=>{const base=renderTo({...st,enh:false,crop:{x:0,y:0,w:1,h:1}},2000,false);
+      CF.open(base,out=>{const im=new Image();im.onload=()=>{st.img=im;st.rot=0;st.angle=0;st.crop={x:0,y:0,w:1,h:1};draw();toast('拉正囉')};im.src=out.toDataURL('image/jpeg',.92)})});
+    box.addEventListener('pointerdown',e=>{
+      e.preventDefault();const mode=e.target.dataset.h||'move',R=stage.getBoundingClientRect(),s0={...st.crop},x0=e.clientX,y0=e.clientY,M=.08;
+      try{box.setPointerCapture(e.pointerId)}catch(err){}
+      const mv=ev=>{const dx=(ev.clientX-x0)/R.width,dy=(ev.clientY-y0)/R.height;let{x,y,w,h}=s0;
+        if(mode==='move'){x=clamp(x+dx,0,1-w);y=clamp(y+dy,0,1-h)}
+        else{if(mode.includes('w')){const nx=clamp(x+dx,0,x+w-M);w+=x-nx;x=nx}if(mode.includes('e'))w=clamp(w+dx,M,1-x);
+          if(mode.includes('n')){const ny=clamp(y+dy,0,y+h-M);h+=y-ny;y=ny}if(mode.includes('s'))h=clamp(h+dy,M,1-y)}
+        st.crop={x,y,w,h};placeCrop()};
+      const up=()=>{box.removeEventListener('pointermove',mv);box.removeEventListener('pointerup',up);box.removeEventListener('pointercancel',up)};
+      box.addEventListener('pointermove',mv);box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+    });
+    draw();
+  };
+  img.src=src;
+}
+function editCapPhoto(i){
+  if(!capPhotos[i])return;
+  openPhotoEdit(capPhotos[i],{save:d=>{capPhotos[i]=d;syncCap()},back:closeSheet,cap:true});
+}
+function editCardPhoto(c,pid){
+  if(!c||!photos.has(pid))return;
+  openPhotoEdit(photos.get(pid),{save:d=>{const i=c.photos.indexOf(pid);if(i<0)return;const nid=addPhoto(d);c.photos[i]=nid;photos.delete(pid);idb.del(pid);pid=nid;touch(c);save()},back:()=>openEdit(c.id),cardId:c.id});
+}
+
+/* ---------- 四角拉正：斜拍的書頁拉成正面 ---------- */
+const CF=(()=>{
+  const cv=$('cfCv'),ctx=cv.getContext('2d');let work=null,quad=null,drag=null,view={k:1,ox:0,oy:0,dpr:1},cb=null;
+  const defQuad=()=>{const w=work.width,h=work.height,m=.05;return[[w*m,h*m],[w*(1-m),h*m],[w*(1-m),h*(1-m)],[w*m,h*(1-m)]]};
+  function open(canvas,done){work=canvas;cb=done;quad=defQuad();$('cf').classList.add('on');requestAnimationFrame(()=>{fit();draw()})}
+  function close(){$('cf').classList.remove('on');cb=null;work=null}
+  function fit(){const r=$('cfStage').getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cv.style.width=r.width+'px';cv.style.height=r.height+'px';
+    const pad=22*d,k=Math.min((cv.width-pad*2)/work.width,(cv.height-pad*2)/work.height);view={k,ox:(cv.width-work.width*k)/2,oy:(cv.height-work.height*k)/2,dpr:d}}
+  const scr=p=>[view.ox+p[0]*view.k,view.oy+p[1]*view.k];
+  const toImg=(x,y)=>[clamp((x-view.ox)/view.k,0,work.width),clamp((y-view.oy)/view.k,0,work.height)];
+  function draw(){if(!work)return;const d=view.dpr,p=quad.map(scr);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(work,view.ox,view.oy,work.width*view.k,work.height*view.k);
+    ctx.fillStyle='rgba(30,20,30,.45)';ctx.beginPath();ctx.rect(0,0,cv.width,cv.height);ctx.moveTo(...p[0]);p.slice(1).forEach(q=>ctx.lineTo(...q));ctx.closePath();ctx.fill('evenodd');
+    ctx.strokeStyle='#f4909f';ctx.lineWidth=2.5*d;ctx.beginPath();ctx.moveTo(...p[0]);p.slice(1).forEach(q=>ctx.lineTo(...q));ctx.closePath();ctx.stroke();
+    p.forEach((q,i)=>{ctx.beginPath();ctx.arc(q[0],q[1],(drag&&drag.i===i?15:11)*d,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3*d;ctx.stroke()});
+    if(drag)loupe(quad[drag.i],p[drag.i])}
+  function loupe(pt,s){const d=view.dpr,R=52*d,z=2.5,cx=s[0]<cv.width/2?cv.width-R-14*d:R+14*d,cy=R+14*d;
+    ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();ctx.fillStyle='#2b2430';ctx.fillRect(cx-R,cy-R,R*2,R*2);
+    const sz=R*2/(view.k*z);ctx.drawImage(work,pt[0]-sz/2,pt[1]-sz/2,sz,sz,cx-R,cy-R,R*2,R*2);ctx.restore();
+    ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.lineWidth=3*d;ctx.strokeStyle='#fff';ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx-10*d,cy);ctx.lineTo(cx+10*d,cy);ctx.moveTo(cx,cy-10*d);ctx.lineTo(cx,cy+10*d);ctx.strokeStyle='#f4909f';ctx.lineWidth=2*d;ctx.stroke()}
+  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*view.dpr,(e.clientY-r.top)*view.dpr]};
+  cv.addEventListener('pointerdown',e=>{if(!work)return;const [x,y]=pos(e);let best=-1,bd=44*view.dpr;quad.forEach((q,i)=>{const s=scr(q),dd=Math.hypot(s[0]-x,s[1]-y);if(dd<bd){bd=dd;best=i}});
+    if(best>=0){try{cv.setPointerCapture(e.pointerId)}catch(err){}drag={i:best};draw()}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=pos(e);quad[drag.i]=toImg(x,y);draw()});
+  const up=()=>{if(drag){drag=null;draw()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  new ResizeObserver(()=>{if(work&&$('cf').classList.contains('on')){fit();draw()}}).observe($('cfStage'));
+  function solve(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const [x,y]=dst[i],[u,v]=src[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
+    for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];
+      for(let r=0;r<8;r++){if(r===c)continue;const f=A[r][c]/A[c][c];for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}
+    return b.map((v,i)=>v/A[i][i])}
+  function warp(){const q=quad,L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+    let W=(L(q[0],q[1])+L(q[3],q[2]))/2,H=(L(q[0],q[3])+L(q[1],q[2]))/2;const s=Math.min(1,2000/Math.max(W,H));W=Math.max(20,Math.round(W*s));H=Math.max(20,Math.round(H*s));
+    const h=solve(q,[[0,0],[W,0],[W,H],[0,H]]),sw=work.width,sh=work.height,sd=work.getContext('2d').getImageData(0,0,sw,sh).data;
+    const out=mkCv(W,H),oc=out.getContext('2d'),od=oc.createImageData(W,H),o=od.data;
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const z=h[6]*x+h[7]*y+1,u=(h[0]*x+h[1]*y+h[2])/z,v=(h[3]*x+h[4]*y+h[5])/z,i=(y*W+x)*4;o[i+3]=255;
+      const x0=Math.floor(u),y0=Math.floor(v);if(x0<0||y0<0||x0>=sw-1||y0>=sh-1){o[i]=o[i+1]=o[i+2]=255;continue}
+      const fx=u-x0,fy=v-y0,a=(y0*sw+x0)*4,c=a+sw*4;for(let k=0;k<3;k++)o[i+k]=(sd[a+k]*(1-fx)+sd[a+4+k]*fx)*(1-fy)+(sd[c+k]*(1-fx)+sd[c+4+k]*fx)*fy}
+    oc.putImageData(od,0,0);return out}
+  $('cfCancel').addEventListener('click',close);
+  $('cfApply').addEventListener('click',()=>{if(!cb)return close();$('cfApply').textContent='處理中…';setTimeout(()=>{let out=null;try{out=warp()}catch(e){toast('這張照片太大，處理不了')}const f=cb;$('cfApply').textContent='套用';close();if(out)f(out)},30)});
+  return{open,isOpen:()=>$('cf').classList.contains('on'),close};
+})();
+
+/* ---------- 免費文字辨識（正式網址用；在 Claude 預覽版則請 Claude 讀） ---------- */
+const OCR=window.OCR_PATHS||{lib:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',lang:{chi_tra:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/chi_tra@1.0.0/4.0.0_best_int',chi_tra_vert:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/chi_tra_vert@1.0.0/4.0.0_best_int'}};
+let ocrVert=!!ls.get('cardbox-ocrvert',false);const tessW={};
+const loadScript=s=>new Promise((res,rej)=>{const e=document.createElement('script');e.src=s;e.onload=res;e.onerror=rej;document.head.appendChild(e)});
+function tidy(t){const C='[\\u2E80-\\u9FFF\\uF900-\\uFAFF\\uFF00-\\uFFEF\\u3000-\\u303F]';
+  t=t.replace(new RegExp('('+C+')[ \\t]+(?='+C+')','g'),'$1').replace(new RegExp('('+C+')[ \\t]+(?='+C+')','g'),'$1');
+  const P={',':'，',';':'；',':':'：','?':'？','!':'！','.':'。','(':'（',')':'）'};
+  t=t.replace(new RegExp('('+C+')[ \\t]*([,;:?!.()])','g'),(m,a,b)=>a+P[b]).replace(new RegExp('([,;:?!.()])[ \\t]*(?='+C+')','g'),(m,b)=>P[b]).replace(/([，；：？！。])[ \t]*[，；：,;:]/g,'$1');
+  t=t.replace(new RegExp('('+C+')\\n(?='+C+')','g'),'$1');return t.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim()}
+async function freeOcr(cv){
+  const lang=ocrVert?'chi_tra_vert':'chi_tra',msg=()=>$('oMsg');
+  if(!window.Tesseract)await loadScript(OCR.lib);
+  if(!tessW[lang])tessW[lang]=await Tesseract.createWorker(lang,1,{langPath:OCR.lang[lang],...(OCR.worker?{workerPath:OCR.worker,corePath:OCR.core}:{}),
+    logger:m=>{const el=msg();if(el&&m.status==='recognizing text')el.textContent='辨識中… '+Math.round((m.progress||0)*100)+'%'}});
+  await tessW[lang].setParameters({tessedit_pageseg_mode:ocrVert?'5':'3',preserve_interword_spaces:'1'});
+  const up=Math.min(3,2400/Math.max(cv.width,cv.height));let src=cv;
+  if(up>1.15){src=mkCv(cv.width*up,cv.height*up);const x=src.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,src.width,src.height)}
+  const {data}=await tessW[lang].recognize(src);
+  let t=tidy(data.text||''),source='';const pm=t.match(/\n\s*(\d{1,4})\s*$/);if(pm){source='p.'+pm[1];t=t.slice(0,pm.index).trim()}
+  return{paras:t.split(/\n{2,}/).map(s=>s.trim()).filter(Boolean),source};
+}
+
+/* ---------- 抓出書頁文字（請 Claude 讀照片） ---------- */
+let ocrRun=0;
+async function readText(cv,o,raw){
+  const run=++ocrRun;
+  openSheet(`<h2>正在讀這一頁…</h2><p id="oMsg">${AI?'大約十幾秒，讀好會自動跳出來。':'第一次要下載辨識工具，大約 10～20 秒。'}</p><div class="spin"></div><button class="ghost" id="oCancel">不讀了</button>`);
+  $('oCancel').addEventListener('click',()=>{ocrRun++;o.back()});
+  try{
+    if(!AI){
+      const r=await freeOcr(raw||cv);if(run!==ocrRun)return;
+      if(!r.paras.length){toast('這張好像沒讀到文字，試試拉正、裁切或「變清楚」');o.back();return}
+      openQuote(r.paras,new Set(),r.source,o);return;
+    }
+    const lim=await AI.limits();if(!lim||!lim.images)throw{code:'no_images'};
+    const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.88));
+    const prompt=`這是一張書頁的照片（可能有點歪，或只拍到一部分）。請把照片裡的文字逐字辨識出來。
+規則：
+- 照原文用字，不要翻譯、改寫、摘要，也不要補上照片外的內容。
+- 依原本的段落切開；因為換行而斷開的句子要接回同一段。
+- 略過頁首、頁尾、頁碼、被切掉看不完整的半行。
+- 如果有被筆劃線、螢光筆塗過或框起來的句子，把它所在段落的索引（從 0 開始）放進 marked。
+- source：看得出書名或章節名就填，看不出就填空字串。
+只回傳 JSON，格式：{"source":"","paragraphs":["第一段","第二段"],"marked":[]}`;
+    let r=await AI.json(prompt,{images:[blob],modelTier:'default'});
+    if(r&&!r.paragraphs&&r.value)r=r.value;
+    if(run!==ocrRun)return;
+    const paras=(r&&Array.isArray(r.paragraphs)?r.paragraphs:[]).map(s=>String(s).trim()).filter(Boolean);
+    if(!paras.length){toast('這張好像沒讀到文字，試試裁切或「變清楚」');o.back();return}
+    const marked=new Set((Array.isArray(r.marked)?r.marked:[]).map(Number).filter(i=>i>=0&&i<paras.length));
+    openQuote(paras,marked,typeof r.source==='string'?r.source.trim():'',o);
+  }catch(e){
+    if(run!==ocrRun)return;
+    if(e&&e.code==='not_granted')AI=null;
+    toast(e&&e.code==='rate_limited'?'讀太多次了，休息一下再試':e&&e.code==='not_granted'?'這裡沒辦法讀文字':!navigator.onLine?'抓文字需要網路，連上網路再試一次':'沒讀成功，再試一次');
+    o.back();
+  }
+}
+function openQuote(paras,marked,source,o){
+  const sel=new Set(marked);
+  openSheet(`<h2>選出你想要的那段話</h2><p>點段落選取，可以多選；下面的框框還能再刪改，只留一句也可以。</p>
+  <div class="qlist" id="qList">${paras.map((p,i)=>`<button class="qp" data-i="${i}" aria-pressed="${sel.has(i)}">${marked.has(i)?'<span class="star">★</span>':''}${esc(p)}</button>`).join('')}</div>
+  <h3>摘句</h3><textarea class="field qbox" id="qBox" placeholder="點上面的段落，或直接在這裡打字"></textarea>
+  <h3>出處</h3><input class="field" id="qSrc" placeholder="書名、頁數（可不填）" value="${esc(source)}">
+  <button class="primary" id="qSave">${o.cap?'放進輸入框':'存成一張摘句卡'}</button>
+  <button class="ghost" id="qCopy">只複製文字</button><button class="ghost" id="qBack">返回</button>`);
+  const box=$('qBox'),fill=()=>{box.value=[...sel].sort((a,b)=>a-b).map(i=>paras[i]).join('\n\n')};fill();
+  $('qList').addEventListener('click',e=>{const b=e.target.closest('.qp');if(!b)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.setAttribute('aria-pressed',sel.has(i));fill()});
+  const out=()=>{const q=box.value.trim(),s=$('qSrc').value.trim();return q?q+(s?`\n— ${s}`:''):''};
+  $('qCopy').addEventListener('click',()=>{const t=out();t?copy(t,'已複製'):toast('先選一段吧')});
+  $('qBack').addEventListener('click',o.back);
+  $('qSave').addEventListener('click',()=>{
+    const t=out();if(!t){toast('先選一段吧');return}
+    if(o.cap){capText.value=(capText.value.trim()?capText.value.trim()+'\n\n':'')+t+' #書摘';autoGrow(capText);ls.set(DRAFT,capText.value);closeSheet();syncCap();toast('放好了，按 ＋ 就存起來');return}
+    const now=Date.now(),src=byId(o.cardId),n=norm({id:uid(),text:t+'\n#書摘',color:'c1',cat:src?src.cat:'',links:src?[src.id]:[],created:now,updated:now});
+    cards.unshift(n);save();closeSheet();toast('摘句卡存好了','打開',()=>openEdit(n.id));
+  });
 }
 
 /* ---------- 提醒 ---------- */
@@ -485,7 +757,7 @@ function openRemind(id){
   const sat=(()=>{const d=new Date();let k=(6-d.getDay()+7)%7;if(k===0&&d.getHours()>=10)k=7;return at(k,10)})();
   const tonight=new Date().getHours()<20?at(0,20):at(1,20);
   const opts=[['1 小時後',Date.now()+36e5],[new Date().getHours()<20?'今晚 8:00':'明晚 8:00',tonight],['明天早上 9:00',at(1,9)],['週六 10:00',sat]];
-  const t=c.remind||at(1,9), title=(bodyOf(c.text)||c.text).split('\n')[0].slice(0,40)||'卡片筆記盒提醒';
+  const t=c.remind||at(1,9), title=(bodyOf(c.text)||c.text).split('\n')[0].slice(0,40)||'小本本提醒';
   const g=new Date(t), pad=n=>String(n).padStart(2,'0'), gs=`${g.getFullYear()}${pad(g.getMonth()+1)}${pad(g.getDate())}T${pad(g.getHours())}${pad(g.getMinutes())}00`, ge=new Date(t+30*6e4), gee=`${ge.getFullYear()}${pad(ge.getMonth()+1)}${pad(ge.getDate())}T${pad(ge.getHours())}${pad(ge.getMinutes())}00`;
   const gcal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${gs}/${gee}&details=${encodeURIComponent(c.text)}`;
   openSheet(`<h2>提醒我</h2><p>${c.remind?'目前設定：'+esc(remindText(c.remind)):'選一個時間'}</p>
@@ -511,7 +783,7 @@ function checkReminders(){
   cards.forEach(c=>{if(c.remind&&!c.reminded&&!c.done&&c.remind<=now){
     c.reminded=true;touch(c);hit=true;
     const msg=(bodyOf(c.text)||c.text).split('\n')[0].slice(0,60)||'有一張卡片的提醒到了';
-    try{if('Notification' in window&&Notification.permission==='granted'){if(swReg)swReg.showNotification('卡片筆記盒',{body:msg,icon:'icon-192.png',tag:c.id});else new Notification('卡片筆記盒',{body:msg,tag:c.id})}}catch(e){}
+    try{if('Notification' in window&&Notification.permission==='granted'){if(swReg)swReg.showNotification('小本本',{body:msg,icon:'icon-192.png',tag:c.id});else new Notification('小本本',{body:msg,tag:c.id})}}catch(e){}
     toast('提醒：'+msg,'查看',()=>openEdit(c.id));
   }});
   if(hit){save();render()}
@@ -536,7 +808,7 @@ function openLinks(id,q=''){
 /* ---------- 隨機抽一張 ---------- */
 function openRandom(prev){
   const pool=cards.filter(c=>c.id!==prev&&!c.done); const list=pool.length?pool:cards;
-  if(!list.length){toast('盒子空空的，先寫一張吧');return}
+  if(!list.length){toast('小本本還是空的，先寫一張吧');return}
   const c=list[Math.floor(Math.random()*list.length)], ph=c.photos.find(p=>photos.has(p));
   openSheet(`<h2>抽到這一張</h2><p>${when(c.created)}寫的</p><div class="big-card view" style="background:var(--${c.color})">${ph?`<img src="${photos.get(ph)}" alt="">`:''}${esc(c.text)}</div>
   <button class="primary" id="rAgain">再抽一張</button><button class="ghost" id="rEdit">打開這張</button>`);
@@ -562,7 +834,7 @@ function openMenu(){
   $('mSync').addEventListener('click',()=>{if(st.user){toast('已登入，卡片會自動同步');return}Sync.signIn()});
   const mo=$('mOut'); if(mo)mo.addEventListener('click',()=>{Sync.signOut();closeSheet()});
   $('mCats').addEventListener('click',openCats);
-  $('mExport').addEventListener('click',()=>{const d=new Date();download(new Blob([JSON.stringify(backupData())],{type:'application/json'}),`卡片筆記盒備份-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`)});
+  $('mExport').addEventListener('click',()=>{const d=new Date();download(new Blob([JSON.stringify(backupData())],{type:'application/json'}),`小本本備份-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`)});
   $('mCopy').addEventListener('click',()=>copy(JSON.stringify(backupData()),'已複製，貼到記事本存起來'));
   $('mImport').addEventListener('click',()=>$('fileIn').click());
   $('mPaste').addEventListener('click',()=>{

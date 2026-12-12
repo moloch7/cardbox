@@ -1,5 +1,5 @@
-// 離線快取：沒網路也能打開卡片筆記盒
-const VERSION = 'cardbox-v3';
+// 離線快取：沒網路也能打開小本本
+const VERSION = 'cardbox-v4';
 const CORE = ['./', 'index.html', 'manifest.json', 'firebase-config.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
